@@ -81,10 +81,11 @@ body.mode-topic .moon { opacity: .45; transform: translate(-50%, -50%) scale(1.2
 
 /* spider lily garden */
 .garden { position: fixed; left: 0; right: 0; bottom: 0; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; transition: opacity 1s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
-.lily { position: absolute; transform-origin: 50% 100%; animation: sway var(--sw, 7s) ease-in-out var(--dl, 0s) infinite alternate; }
+.lily { position: absolute; transform-origin: 50% 100%; animation: sway calc(var(--sw, 7s) * .7) ease-in-out var(--dl, 0s) infinite alternate; }
 .lily svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 14px rgba(225,29,46,.35)); transform-origin: 50% 100%; }
 .lily.far { filter: blur(2.5px) brightness(.62); }
-@keyframes sway { from { transform: rotate(-2.6deg); } to { transform: rotate(2.8deg); } }
+@keyframes sway { from { transform: rotate(-4.2deg); } to { transform: rotate(4.8deg); } }
+.garden.reset .lsvg .stem, .garden.reset .lsvg .head, .garden.reset .lsvg .stm, .garden.reset .lsvg .bead { animation: none; }
 /* flowers grow, bloom and unfurl their stamens */
 .lsvg .stem { stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 1.8s cubic-bezier(.3,.7,.2,1) var(--bl, 0s) forwards; }
 .lsvg .head { transform-origin: 100px 132px; animation: bloom 2.2s cubic-bezier(.2,.9,.25,1.15) calc(var(--bl, 0s) + .9s) backwards; }
@@ -92,8 +93,8 @@ body.mode-topic .moon { opacity: .45; transform: translate(-50%, -50%) scale(1.2
 .lsvg .bead { opacity: 0; animation: fadein .6s ease calc(var(--bl, 0s) + 2.9s + var(--j, 0) * 70ms) forwards; }
 @keyframes grow { to { stroke-dashoffset: 0; } }
 @keyframes bloom { from { transform: scale(.04) rotate(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
-.garden.gust .lsvg { animation: gustsvg 1.4s ease-out; }
-@keyframes gustsvg { 0% { transform: none; } 35% { transform: rotate(-5deg) translateX(-12px); } 100% { transform: none; } }
+.garden.gust .lsvg { animation: gustsvg 1.9s ease-in-out; }
+@keyframes gustsvg { 0% { transform: none; } 30% { transform: rotate(-7deg) translateX(-18px); } 65% { transform: rotate(3deg) translateX(7px); } 100% { transform: none; } }
 body.mode-topic .garden { opacity: .38; transform: translateY(26%); }
 
 .glass {
@@ -155,8 +156,14 @@ h1 .second { color: var(--hi); }
 .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), rgba(225,29,46,.25) 55%, transparent 72%); animation: float var(--d, 11s) ease-in-out var(--dl, 0s) infinite alternate; pointer-events: none; }
 
 /* transition layer */
-.wipe { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: radial-gradient(circle at 50% 55%, #9c0d20 0%, #3a040c 62%, #0a0305 100%); pointer-events: all; }
+.wipe { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: radial-gradient(circle at var(--vx, 50%) var(--vy, 55%), #4a0712 0%, #12050a 52%, #070405 100%); pointer-events: all; }
 .wipe .wl { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 9vw, 5.5rem); color: var(--bone); text-shadow: 0 0 60px rgba(0,0,0,.6); text-align: center; padding: 0 16px; }
+.snd { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 95; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,9,12,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--bone); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.snd:hover { border-color: var(--hi); }
+.snd svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.snd .w { transition: opacity .25s; } .snd .x { opacity: 0; transition: opacity .25s; }
+.snd.off { color: var(--ash); } .snd.off .w { opacity: 0; } .snd.off .x { opacity: 1; }
+.snd.off::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--hi); animation: ping 2.4s ease-out infinite; }
 .petal { position: fixed; z-index: 89; width: 10px; height: 17px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, #ff5c6a, #8e0d1c); pointer-events: none; }
 
 /* stage and topic bar */
@@ -422,6 +429,7 @@ li::marker { color: var(--hi); }
   .rv.in { animation: none; }
   .lsvg .stem, .lsvg .stm { stroke-dashoffset: 0; animation: none; }
   .lsvg .head, .lsvg .bead { animation: none; opacity: 1; }
+  .snd.off::after { animation: none; }
   .hint, .ch, .bub .core { animation: none; }
 }
 </style>
@@ -658,6 +666,7 @@ li::marker { color: var(--hi); }
   </section>
 </div>
 
+<button class="snd off" id="snd" type="button" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w" d="M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <div class="wipe" id="wipe" hidden aria-hidden="true"><div class="wl" id="wl"></div></div>
 
 <div class="modal" id="modal" hidden>
@@ -745,6 +754,118 @@ li::marker { color: var(--hi); }
     d.innerHTML = lily(101 + i * 17); d.style.setProperty('--bl', '.4s'); p.appendChild(d);
   });
 
+
+  /* ---------- sound (synthesized, no files) ---------- */
+  var sfx = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, master = null, wet = null, windG = null, on = true, timer = null, lastHover = 0;
+    var btn = $('#snd');
+    try { on = localStorage.getItem('snd') !== 'off'; } catch (e) {}
+    function paint() {
+      var live = !!ctx && on;
+      btn.classList.toggle('off', !live);
+      btn.setAttribute('aria-pressed', live ? 'true' : 'false');
+      btn.setAttribute('aria-label', live ? 'Sound on' : 'Sound off');
+    }
+    function noiseBuf() {
+      var len = ctx.sampleRate * 3, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0), last = 0;
+      for (var i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+      return b;
+    }
+    function lfo(freq, depth, target) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = freq; g.gain.value = depth; o.connect(g); g.connect(target); o.start();
+    }
+    function note(f, vol, dur) {
+      if (!ctx) return;
+      var t = ctx.currentTime, g = ctx.createGain(), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f; o2.type = 'triangle'; o2.frequency.value = f * 2; g2.gain.value = .25;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 3));
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master); g.connect(wet);
+      o.start(t); o2.start(t); o.stop(t + (dur || 3) + .1); o2.stop(t + (dur || 3) + .1);
+    }
+    function whoosh(dur, f0, f1, vol) {
+      var t = ctx.currentTime, src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noiseBuf(); bp.type = 'bandpass'; bp.Q.value = .9;
+      bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(g); g.connect(master); g.connect(wet); src.start(t); src.stop(t + dur + .05);
+    }
+    function melody() {
+      if (on && ctx && !document.hidden) {
+        var sc = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 659.25];
+        note(sc[Math.floor(Math.random() * sc.length)], .045, 3.6);
+      }
+      timer = setTimeout(melody, 3800 + Math.random() * 5200);
+    }
+    function init() {
+      if (ctx || !AC) return;
+      try { ctx = new AC(); } catch (e) { ctx = null; return; }
+      master = ctx.createGain(); master.gain.value = on ? .55 : 0;
+      var comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+      var dl = ctx.createDelay(1); dl.delayTime.value = .46;
+      var fb = ctx.createGain(); fb.gain.value = .42; var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700;
+      wet = ctx.createGain(); wet.gain.value = .5; wet.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
+      var pad = ctx.createGain(); pad.gain.value = .0; pad.gain.setTargetAtTime(.5, ctx.currentTime, 3);
+      var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 620; f.Q.value = .6; f.connect(pad); pad.connect(master); pad.connect(wet);
+      lfo(.06, 240, f.frequency);
+      [[110, 'sine', -5], [130.81, 'triangle', 4], [164.81, 'sine', -3], [220, 'triangle', 6]].forEach(function (n) {
+        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = n[1]; o.frequency.value = n[0]; o.detune.value = n[2]; g.gain.value = .085;
+        o.connect(g); g.connect(f); o.start();
+      });
+      var ws = ctx.createBufferSource(), wb = ctx.createBiquadFilter(); ws.buffer = noiseBuf(); ws.loop = true;
+      wb.type = 'bandpass'; wb.frequency.value = 520; wb.Q.value = .8; lfo(.09, 160, wb.frequency);
+      windG = ctx.createGain(); windG.gain.value = .05; lfo(.13, .03, windG.gain);
+      ws.connect(wb); wb.connect(windG); windG.connect(master); ws.start();
+      melody();
+    }
+    function set(v) {
+      on = v; if (!ctx) return;
+      master.gain.setTargetAtTime(on ? .55 : 0, ctx.currentTime, .15);
+      if (on) { ctx.resume(); } else { setTimeout(function () { if (!on && ctx) ctx.suspend(); }, 700); }
+      try { localStorage.setItem('snd', on ? 'on' : 'off'); } catch (e) {}
+    }
+    btn.addEventListener('click', function () {
+      if (!ctx) { init(); set(true); }
+      else set(!on);
+      paint();
+    });
+    function unlock(e) {
+      if (e && e.target && e.target.closest && e.target.closest('#snd')) return;
+      if (ctx) { if (on && ctx.state === 'suspended') ctx.resume(); return; }
+      if (on) { init(); if (ctx) ctx.resume(); paint(); }
+    }
+    document.addEventListener('pointerdown', unlock, true);
+    document.addEventListener('keydown', unlock, true);
+    paint();
+    function ok() { return !!ctx && on; }
+    return {
+      hover: function () { if (!ok()) return; var n = Date.now(); if (n - lastHover < 120) return; lastHover = n; note(880, .018, .5); },
+      tick: function () { if (ok()) note(660, .03, .35); },
+      open: function () { if (!ok()) return; whoosh(.9, 260, 2400, .12); note(110, .09, 2); note(392, .05, 2.4); },
+      back: function () { if (!ok()) return; whoosh(.9, 2000, 240, .1); note(293.66, .05, 2.2); },
+      bloom: function () { if (!ok()) return; [329.63, 440, 523.25, 659.25].forEach(function (f, i) { setTimeout(function () { if (ok()) note(f, .035, 2.8); }, 700 + i * 260); }); },
+      gust: function () { if (!ok() || !windG) return; var t = ctx.currentTime; windG.gain.cancelScheduledValues(t); windG.gain.setTargetAtTime(.17, t, .5); windG.gain.setTargetAtTime(.05, t + 1.4, .9); }
+    };
+  })();
+  $$('.bub').forEach(function (b) { b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') sfx.hover(); }); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button, a.mini');
+    if (b && !b.classList.contains('bub') && b.id !== 'snd' && b.id !== 'back') sfx.tick();
+  });
+
+  /* ---------- garden: re-bloom and wind ---------- */
+  function bloomGarden() {
+    garden.classList.add('reset'); void garden.offsetWidth; garden.classList.remove('reset');
+  }
+  (function windLoop() {
+    setTimeout(function () {
+      if (!current && !document.hidden && !busy) { gust(); sfx.gust(); }
+      windLoop();
+    }, 6500 + Math.random() * 5000);
+  })();
+
   /* ---------- views and transitions ---------- */
   var topics = ['about', 'work', 'journey', 'education', 'skills', 'languages', 'contact'];
   var titles = { about: 'About', work: 'Work', journey: 'Journey', education: 'Education', skills: 'Skills', languages: 'Languages', interests: 'Interests', contact: 'Contact' };
@@ -776,10 +897,10 @@ li::marker { color: var(--hi); }
     window.scrollTo(0, 0);
     onScroll();
     if (key) { enter($('.panel[data-key="' + key + '"]')); }
-    else { var b = $('.bub'); if (b) b.focus({ preventScroll: true }); }
+    else { bloomGarden(); sfx.bloom(); var b = $('.bub'); if (b) b.focus({ preventScroll: true }); }
   }
   function burst(x, y) {
-    var n = 26, i;
+    var n = 14, i;
     for (i = 0; i < n; i++) {
       var p = document.createElement('div'); p.className = 'petal';
       p.style.left = x + 'px'; p.style.top = y + 'px';
@@ -807,30 +928,41 @@ li::marker { color: var(--hi); }
       an.onfinish = (function (el) { return function () { el.remove(); }; })(r);
     }
   }
-  function gust() { garden.classList.add('gust'); setTimeout(function () { garden.classList.remove('gust'); }, 1500); }
+  function gust() { garden.classList.add('gust'); setTimeout(function () { garden.classList.remove('gust'); }, 1950); }
   function go(key, src) {
     if (busy || key === current) return;
+    if (key) sfx.open(); else sfx.back();
     if (reduce || !canAnim) { apply(key); return; }
     busy = true;
     var r = src ? src.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
     var x = r.left + r.width / 2, y = r.top + r.height / 2;
-    var R = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 24;
-    letters(wl, key ? titles[key] : 'Adilzhan Zhaiyq', 620, 55);
-    burst(x, y); rings(x, y); gust();
-    var cr = src && src.querySelector ? src.querySelector('.core') : null;
-    if (cr) cr.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.6)', opacity: 0 }], { duration: 600, easing: 'ease-in' });
-    wipe.hidden = false; wipe.style.opacity = '1';
-    var a = wipe.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
+    burst(x, y); gust();
+    var fade = [];
+    if (!current) {
+      $$('.bub').forEach(function (b) {
+        if (b === src) {
+          var c = b.querySelector('.core');
+          if (c) fade.push(c.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.35)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.3,0,.5,1)', fill: 'forwards' }));
+        } else {
+          fade.push(b.animate([{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)' }], { duration: 480, easing: 'ease-in', fill: 'forwards' }));
+        }
+      });
+      var ce = $('.center'); if (ce) fade.push(ce.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }));
+    }
+    wl.textContent = '';
+    wipe.style.setProperty('--vx', x + 'px'); wipe.style.setProperty('--vy', y + 'px');
+    wipe.hidden = false;
+    var a = wipe.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
     a.onfinish = function () {
       apply(key);
+      fade.forEach(function (z) { z.cancel(); });
       setTimeout(function () {
-        var b = wipe.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, fill: 'forwards' });
+        var b = wipe.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-out', fill: 'forwards' });
         b.onfinish = function () {
           wipe.getAnimations().forEach(function (z) { z.cancel(); });
-          wl.getAnimations().forEach(function (z) { z.cancel(); });
           wipe.hidden = true; busy = false;
         };
-      }, 560);
+      }, 120);
     };
   }
   $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go'), b); }); });
