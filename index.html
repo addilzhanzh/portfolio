@@ -509,7 +509,7 @@ li::marker { color: var(--hi); }
     </div>
     <div class="stats rv">
       <div class="stat glass"><strong><span class="num" data-to="19">19</span></strong><span class="s">people in the media club</span></div>
-      <div class="stat glass"><strong><span class="num" data-to="43">43</span>/50</strong><span class="s">UNT mathematics</span></div>
+      <div class="stat glass"><strong><span class="num" data-to="112">112</span></strong><span class="s">UNT score</span></div>
       <div class="stat glass"><strong><span class="num" data-to="6" data-dec="1">6.0</span></strong><span class="s">IELTS</span></div>
       <div class="stat glass"><strong><span class="num" data-to="3">3</span></strong><span class="s">languages</span></div>
     </div>
@@ -559,7 +559,7 @@ li::marker { color: var(--hi); }
     <div class="phead rv"><h2 tabindex="-1">Journey</h2><p>2026</p></div>
     <div class="tl" id="tl">
       <div class="tl-line"><i id="tl-fill"></i></div>
-      <div class="tl-item glass rv"><span class="dot"></span><span class="label">2026</span><h3>Finished school</h3><p>UNT mathematics: 43 out of 50.</p></div>
+      <div class="tl-item glass rv"><span class="dot"></span><span class="label">2026</span><h3>Finished school</h3><p>UNT score: 112.</p></div>
       <div class="tl-item glass rv"><span class="dot"></span><span class="label">2026</span><h3>Started AI &amp; ML at Qairu</h3><p>First year of the program, basic Python.</p></div>
       <div class="tl-item glass rv"><span class="dot"></span><span class="label">Previous trimester</span><h3>AIF project</h3><p>Idea, build and presentation of an incident exit-procedure trainer for Alem AI.</p></div>
       <div class="tl-item glass now rv"><span class="dot"></span><span class="label">Now</span><h3>President of the Media Club</h3><p>Leading a team of 19 and the university's Instagram content.</p></div>
@@ -578,10 +578,10 @@ li::marker { color: var(--hi); }
         </ul>
       </div>
       <div class="card glass rv">
-        <span class="label">UNT · mathematics</span>
-        <div class="score"><strong>43</strong><span>out of 50</span></div>
-        <div class="track" role="img" aria-label="43 out of 50 points"><div class="fill" id="ent-fill" data-w="86%"></div></div>
-        <div class="ticks"><span>0</span><span>25</span><span>50</span></div>
+        <span class="label">UNT · score</span>
+        <div class="score"><strong>112</strong><span>points</span></div>
+        <div class="track" role="img" aria-label="UNT score: 112 points"><div class="fill" id="ent-fill" data-w="80%"></div></div>
+        <div class="ticks"><span>0</span><span>70</span><span>140</span></div>
       </div>
     </div>
   </section>
@@ -787,42 +787,124 @@ li::marker { color: var(--hi); }
     }
     function whoosh(dur, f0, f1, vol) {
       var t = ctx.currentTime, src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-      src.buffer = noiseBuf(); bp.type = 'bandpass'; bp.Q.value = .9;
+      src.buffer = nb(); bp.type = 'bandpass'; bp.Q.value = .9;
       bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       src.connect(bp); bp.connect(g); g.connect(master); g.connect(wet); src.start(t); src.stop(t + dur + .05);
     }
-    function melody() {
-      if (on && ctx && !document.hidden) {
-        var sc = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 659.25];
-        note(sc[Math.floor(Math.random() * sc.length)], .045, 3.6);
+    var NB = null; function nb() { return NB || (NB = noiseBuf()); }
+    var CH = [
+      { b: 110, p: [220, 329.63], m: [[[0, 659.25], [3, 523.25], [5, 587.33]], [[0, 523.25], [2, 659.25], [6, 587.33]]] },
+      { b: 87.31, p: [174.61, 261.63], m: [[[1, 698.46], [4, 587.33], [6, 523.25]], [[0, 587.33], [3, 698.46]]] },
+      { b: 130.81, p: [196, 329.63], m: [[[0, 659.25], [2, 783.99], [5, 659.25]], [[1, 523.25], [4, 659.25], [6, 587.33]]] },
+      { b: 82.41, p: [164.81, 246.94], m: [[[0, 493.88], [3, 659.25], [5, 830.61]], [[1, 659.25], [4, 493.88]]] }
+    ];
+    var STEP = .62, step = 0, nextT = 0;
+    function piano(f, vel, t, pan) {
+      var out = ctx.createGain(); out.gain.value = vel;
+      var pn = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (pn) { pn.pan.value = pan || 0; out.connect(pn); pn.connect(master); pn.connect(wet); } else { out.connect(master); out.connect(wet); }
+      var B = .00035, dec = 4.6 - Math.min(2.4, Math.log2(f / 55) * .6);
+      for (var k = 0; k < 2; k++) {
+        for (var n = 1; n <= 7; n++) {
+          var fr = f * n * Math.sqrt(1 + B * n * n) * (k ? 1.0007 : .9993);
+          if (fr > 9000) break;
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = fr;
+          var amp = (1 / Math.pow(n, 1.3)) * (n === 1 ? 1 : (.5 + vel * 3.2)) * .5, d = dec / (1 + (n - 1) * .6);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(amp, t + .004); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+          o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .1);
+        }
       }
-      timer = setTimeout(melody, 3800 + Math.random() * 5200);
+      var src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), hg = ctx.createGain();
+      src.buffer = nb(); bp.type = 'bandpass'; bp.frequency.value = Math.min(3000, f * 3); bp.Q.value = 1.2;
+      hg.gain.setValueAtTime(vel * .6, t); hg.gain.exponentialRampToValueAtTime(0.0001, t + .05);
+      src.connect(bp); bp.connect(hg); hg.connect(out); src.start(t, Math.random() * 2); src.stop(t + .06);
+    }
+    function pad(fs, t) {
+      var len = STEP * 8, g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(.016, t + 2); g.gain.setValueAtTime(.016, t + len - .3); g.gain.linearRampToValueAtTime(0.0001, t + len + 2.2);
+      g.connect(master); g.connect(wet);
+      fs.forEach(function (f) { var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + len + 2.3); });
+    }
+    function hum() { return (Math.random() - .5) * .07; }
+    function play(n, t) {
+      var ch = CH[Math.floor(n / 8) % 4], i = n % 8, loop = Math.floor(n / 32);
+      if (i === 0) { piano(ch.b, .085, t + hum(), -.25); pad([ch.b * 2, ch.p[1]], t); }
+      if (i === 2 || i === 4) { if (Math.random() > .25) piano(ch.p[i === 2 ? 0 : 1], .045 + Math.random() * .015, t + hum(), -.1); }
+      var ph = ch.m[(loop + Math.floor(n / 8)) % 2 === 0 ? 0 : 1];
+      ph.forEach(function (x) {
+        if (x[0] === i && Math.random() > .08) piano(x[1], .06 + Math.random() * .03, t + hum(), .2);
+      });
+      if (i === 6 && Math.random() < .18) piano(ch.m[0][0][1] * 2, .022, t + .3, .35);
+    }
+    var WN = null;
+    function wnb() { if (!WN) { var len = ctx.sampleRate * 2, bf = ctx.createBuffer(1, len, ctx.sampleRate), d = bf.getChannelData(0); for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; WN = bf; } return WN; }
+    function loopSrc(buf) { var sr = ctx.createBufferSource(); sr.buffer = buf; sr.loop = true; sr.start(0, Math.random() * 1.5); return sr; }
+    function panner(v, dest) { if (ctx.createStereoPanner) { var pn = ctx.createStereoPanner(); pn.pan.value = v; pn.connect(dest); return pn; } return dest; }
+    function cricket(t, f, pan) {
+      var reps = 6 + Math.floor(Math.random() * 8), o = ctx.createOscillator(), g = ctx.createGain(), end = t + reps * .42 + .3;
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t);
+      for (var r = 0; r < reps; r++) {
+        for (var k = 0; k < 3; k++) {
+          var s0 = t + r * .42 + k * .05;
+          g.gain.setValueAtTime(0, s0); g.gain.linearRampToValueAtTime(.007, s0 + .012); g.gain.linearRampToValueAtTime(0, s0 + .03);
+        }
+      }
+      o.connect(g); g.connect(panner(pan, master)); o.start(t); o.stop(end);
+    }
+    function rustle(t) {
+      var sr = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      sr.buffer = wnb(); hp.type = 'highpass'; hp.frequency.value = 2400; bp.type = 'bandpass'; bp.frequency.value = 5200; bp.Q.value = .5;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(.014, t + .35); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+      sr.connect(hp); hp.connect(bp); bp.connect(g); g.connect(panner(Math.random() * 1.6 - .8, master)); sr.start(t, Math.random()); sr.stop(t + 1.6);
+    }
+    function hoot(t, len, f0) {
+      var o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .93, t + len); lp.type = 'lowpass'; lp.frequency.value = 700;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(.028, t + .09); g.gain.linearRampToValueAtTime(.02, t + len * .6); g.gain.linearRampToValueAtTime(0.0001, t + len);
+      o.connect(lp); lp.connect(g); g.connect(master); g.connect(wet); o.start(t); o.stop(t + len + .05);
+    }
+    function owl(t) { hoot(t, .55, 392); hoot(t + .95, .4, 370); hoot(t + 1.5, .6, 370); }
+    var nxtC = 0, nxtR = 0, nxtO = 0;
+    function sched() {
+      if (!ctx || document.hidden || !on) return;
+      var t = ctx.currentTime;
+      if (!nxtC) { nxtC = t + .8; nxtR = t + 3; nxtO = t + 12; }
+      if (t > nxtC) { cricket(t + .05, 4100 + Math.random() * 1200, Math.random() * 1.6 - .8); nxtC = t + 1.2 + Math.random() * 3; }
+      if (t > nxtR) { rustle(t + .05); nxtR = t + 2.5 + Math.random() * 5; }
+      if (t > nxtO) { owl(t + .05); nxtO = t + 40 + Math.random() * 40; }
+    }
+    function irBuf() {
+      var sr = ctx.sampleRate, len = Math.floor(sr * 3.8), b = ctx.createBuffer(2, len, sr);
+      for (var c = 0; c < 2; c++) {
+        var d = b.getChannelData(c), lp = 0;
+        for (var i = 0; i < len; i++) {
+          var k = i / len, a = .02 + .5 * (1 - k);
+          lp += a * ((Math.random() * 2 - 1) - lp);
+          d[i] = lp * Math.pow(1 - k, 2.6) * 2.2;
+        }
+      }
+      return b;
     }
     function init() {
       if (ctx || !AC) return;
       try { ctx = new AC(); } catch (e) { ctx = null; return; }
-      master = ctx.createGain(); master.gain.value = on ? .55 : 0;
+      master = ctx.createGain(); master.gain.value = on ? .9 : 0;
       var comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
-      var dl = ctx.createDelay(1); dl.delayTime.value = .46;
-      var fb = ctx.createGain(); fb.gain.value = .42; var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700;
-      wet = ctx.createGain(); wet.gain.value = .5; wet.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
-      var pad = ctx.createGain(); pad.gain.value = .0; pad.gain.setTargetAtTime(.5, ctx.currentTime, 3);
-      var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 620; f.Q.value = .6; f.connect(pad); pad.connect(master); pad.connect(wet);
-      lfo(.06, 240, f.frequency);
-      [[110, 'sine', -5], [130.81, 'triangle', 4], [164.81, 'sine', -3], [220, 'triangle', 6]].forEach(function (n) {
-        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = n[1]; o.frequency.value = n[0]; o.detune.value = n[2]; g.gain.value = .085;
-        o.connect(g); g.connect(f); o.start();
-      });
-      var ws = ctx.createBufferSource(), wb = ctx.createBiquadFilter(); ws.buffer = noiseBuf(); ws.loop = true;
-      wb.type = 'bandpass'; wb.frequency.value = 520; wb.Q.value = .8; lfo(.09, 160, wb.frequency);
-      windG = ctx.createGain(); windG.gain.value = .05; lfo(.13, .03, windG.gain);
-      ws.connect(wb); wb.connect(windG); windG.connect(master); ws.start();
-      melody();
+      wet = ctx.createGain(); wet.gain.value = .6; var cv = ctx.createConvolver(); cv.buffer = irBuf(); var wg = ctx.createGain(); wg.gain.value = .85; wet.connect(cv); cv.connect(wg); wg.connect(master);
+      var w1 = loopSrc(nb()), l1 = ctx.createBiquadFilter(), g1 = ctx.createGain();
+      l1.type = 'lowpass'; l1.frequency.value = 380; lfo(.05, 140, l1.frequency); g1.gain.value = .2; lfo(.07, .08, g1.gain);
+      w1.connect(l1); l1.connect(g1); g1.connect(master);
+      var w2 = loopSrc(nb()), b2 = ctx.createBiquadFilter();
+      b2.type = 'bandpass'; b2.frequency.value = 700; b2.Q.value = 1.6; lfo(.04, 320, b2.frequency);
+      windG = ctx.createGain(); windG.gain.value = .09; lfo(.06, .05, windG.gain);
+      w2.connect(b2); b2.connect(windG); windG.connect(master); windG.connect(wet);
+      timer = setInterval(sched, 120);
     }
     function set(v) {
       on = v; if (!ctx) return;
-      master.gain.setTargetAtTime(on ? .55 : 0, ctx.currentTime, .15);
+      master.gain.setTargetAtTime(on ? .9 : 0, ctx.currentTime, .15);
       if (on) { ctx.resume(); } else { setTimeout(function () { if (!on && ctx) ctx.suspend(); }, 700); }
       try { localStorage.setItem('snd', on ? 'on' : 'off'); } catch (e) {}
     }
@@ -846,7 +928,7 @@ li::marker { color: var(--hi); }
       open: function () { if (!ok()) return; whoosh(.9, 260, 2400, .12); note(110, .09, 2); note(392, .05, 2.4); },
       back: function () { if (!ok()) return; whoosh(.9, 2000, 240, .1); note(293.66, .05, 2.2); },
       bloom: function () { if (!ok()) return; [329.63, 440, 523.25, 659.25].forEach(function (f, i) { setTimeout(function () { if (ok()) note(f, .035, 2.8); }, 700 + i * 260); }); },
-      gust: function () { if (!ok() || !windG) return; var t = ctx.currentTime; windG.gain.cancelScheduledValues(t); windG.gain.setTargetAtTime(.17, t, .5); windG.gain.setTargetAtTime(.05, t + 1.4, .9); }
+      gust: function () { if (!ok() || !windG) return; var t = ctx.currentTime; windG.gain.cancelScheduledValues(t); windG.gain.setTargetAtTime(.26, t, .5); windG.gain.setTargetAtTime(.09, t + 1.4, .9); }
     };
   })();
   $$('.bub').forEach(function (b) { b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') sfx.hover(); }); });
