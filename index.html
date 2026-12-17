@@ -281,6 +281,10 @@ li::marker { color: var(--hi); }
 .edu .card { padding: 24px; }
 .edu h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 600; }
 .edu ul { margin: 12px 0 0; padding-left: 1.1rem; }
+.edu .cert { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; align-items: center; }
+.edu .cert a { display: block; border-radius: 12px; overflow: hidden; }
+.edu .cert img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) { .edu .cert { grid-template-columns: minmax(0, 1fr); } }
 .score { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 14px; }
 .score strong { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--hi); }
 .score span { color: var(--muted); }
@@ -590,7 +594,7 @@ li::marker { color: var(--hi); }
   </section>
 
   <section class="panel" data-key="education" hidden>
-    <div class="phead rv"><h2 tabindex="-1">Education</h2><p>Qairu</p></div>
+    <div class="phead rv"><h2 tabindex="-1">Education</h2><p>Qairu and courses</p></div>
     <div class="edu">
       <div class="card glass rv">
         <h3>Qairu · AI &amp; ML program</h3>
@@ -605,6 +609,14 @@ li::marker { color: var(--hi); }
         <div class="score"><strong>112</strong><span>points</span></div>
         <div class="track" role="img" aria-label="UNT score: 112 points"><div class="fill" id="ent-fill" data-w="80%"></div></div>
         <div class="ticks"><span>0</span><span>70</span><span>140</span></div>
+      </div>
+      <div class="card glass rv cert">
+        <div>
+          <span class="label">Certificate</span>
+          <h3>Python · Kaggle Learn</h3>
+          <p class="where">Completed December 17, 2026</p>
+        </div>
+        <a href="certificates/kaggle-python.jpg" target="_blank" rel="noopener"><img src="certificates/kaggle-python.jpg" alt="Kaggle Learn certificate of completion for the Python course, December 17, 2026" loading="lazy"></a>
       </div>
     </div>
   </section>
