@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meiir — прототип</title>
+<meta name="claude:search" content="Кликабельный прототип мобильного приложения пожертвований Meiir. Регистрация, сторис фондов, калькулятор зекета, удвоение от компаний, кабинеты модератора и фонда, живая лента, садака в один тап, проверенные сборы с отчётами до и после, донорство крови, волонтёрство, дерево добра с наградами, семья и друзья, три языка. Тёмно-зелёный, золотой и кремовый интерфейс в рамке телефона, логотип с руками и ростком.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efe8d8,#0b1511);--phone:light-dark(#fbf8f1,#111e18);--card:light-dark(#ffffff,#182a21);--soft:light-dark(#f2ecdf,#1d3328);
+--ink:light-dark(#16342a,#edf3ee);--mut:light-dark(#68786e,#9fb3a7);--line:light-dark(#e6dece,#294035);
+--g:#1f4d3a;--g2:light-dark(#2f6b4f,#5fb487);--gold:#e0a83e;--gs:light-dark(#f8ebcd,#3a3220);--red:#d9534f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,h4{margin:0;line-height:1.15}
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto;padding:28px max(16px,4vw)}
+.intro .brand{display:flex;align-items:center;gap:14px;font-weight:900;font-size:26px;color:var(--g2)}
+.intro .brand img{width:72px;height:72px;border-radius:20px}
+.intro h1{font-size:clamp(36px,5vw,52px);font-weight:900;line-height:1.05;margin:22px 0 14px}
+.intro p{max-width:34em;color:var(--mut);margin:0 0 12px}
+.intro ul{padding:0;list-style:none;margin:20px 0;display:grid;gap:10px;max-width:34em}
+.intro li{display:flex;gap:12px;align-items:baseline}
+.intro li b{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);transform:translateY(-1px)}
+.note{font-size:13px;color:var(--mut)}
+.phone{width:400px;height:min(840px,calc(100vh - 56px));min-height:660px;background:var(--phone);border-radius:46px;border:10px solid #10241b;box-shadow:0 40px 80px -30px #1f4d3a88;overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:0;gap:0}.intro{display:none}.phone{width:100%;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:28px;scrollbar-width:none}
+.top{display:flex;align-items:center;gap:10px;padding:18px 18px 8px}
+.top img{width:40px;height:40px;border-radius:12px}
+.top .t{flex:1}.top .t b{display:block;font-size:17px;font-weight:800;line-height:1.1}.top .t span{font-size:13px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--gs);color:light-dark(#7a5410,#f3cf85);font-weight:700;font-size:13px;padding:7px 11px;border-radius:99px}
+.ib{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;position:relative}
+.ib i{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--phone)}
+/* stories */
+.stories{display:flex;gap:12px;overflow-x:auto;padding:8px 18px 14px;scrollbar-width:none}
+.story{flex:none;width:68px;display:grid;justify-items:center;gap:5px;font-size:12px;font-weight:600;text-align:center;line-height:1.2}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),var(--g2),var(--gold))}
+.ring.seen{background:var(--line)}
+.ring span{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--phone);background:var(--soft) center/cover;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--g2)}
+/* tree */
+.tree{margin:4px 18px 16px;border-radius:26px;background:var(--g);color:#fff;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;position:relative;overflow:hidden}
+.tree::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#ffffff10}
+.lvl{position:relative;width:92px;height:92px}
+.lvl svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.lvl img{position:absolute;inset:9px;width:74px;height:74px;border-radius:50%;object-fit:cover}
+.tree h3{font-size:20px;font-weight:800}.tree p{margin:4px 0 10px;font-size:14px;opacity:.85}
+.tree .meter{height:8px;border-radius:9px;background:#ffffff26;overflow:hidden}.tree .meter i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.tree small{display:block;margin-top:6px;font-size:13px;opacity:.85}
+/* quick give */
+.quick{margin:0 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
+.quick .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.quick h3{font-size:17px;font-weight:800}
+.quick p{margin:4px 0 12px;font-size:14px;color:var(--mut)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qa button{min-height:52px;border-radius:16px;background:var(--gs);font-weight:800;font-size:17px;color:light-dark(#6b480c,#f3cf85);transition:transform .15s}
+.qa button:active{transform:scale(.95)}
+/* live */
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:6px 18px 10px;gap:8px}.sec h3{font-size:20px;font-weight:800}
+.sec button{font-size:14px;font-weight:700;color:var(--g2);min-height:32px}
+.live{margin:0 18px 20px;background:var(--soft);border-radius:22px;padding:6px 14px;height:186px;overflow:hidden;position:relative}
+.live .dotl{position:absolute;top:14px;right:14px;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--red)}
+.live .dotl i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(prefers-reduced-motion:no-preference){.live .dotl i{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.25}}}
+.ev{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+.ev:last-child{border:0}
+.ev .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.ev b{font-weight:700}.ev span{color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.ev.new{animation:slide .5s ease-out}@keyframes slide{from{opacity:0;transform:translateY(-14px)}}}
+/* cards */
+.hs{display:flex;gap:14px;overflow-x:auto;padding:0 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs>*{scroll-snap-align:start;flex:none;width:300px}
+.cards{display:grid;gap:16px;padding:0 18px}
+.card{position:relative;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);text-align:left;width:100%;display:block}
+.ph{position:relative;display:block;background:linear-gradient(135deg,light-dark(#dfe9df,#20372b),light-dark(#f3e6c6,#3a3220));background-size:cover;background-position:center}
+.ph .empty{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;color:light-dark(#5d7a68,#8fb09c);font-size:12px;font-weight:600;text-align:center;padding:10px}
+.ph.has .empty{display:none}
+.ph .add{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;display:flex;gap:5px;align-items:center;min-height:30px}
+.card .ph{height:170px}
+.tag{position:absolute;left:12px;top:12px;background:#fffffff2;color:#16342a;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;display:flex;gap:5px;align-items:center}
+.tag.urg{left:auto;right:12px;background:var(--gold);color:#3b2a08}
+.cb{padding:14px 16px 16px;display:block}.cb h4{font-size:17px;line-height:1.25;margin-bottom:4px}
+.cb .f{font-size:13px;color:var(--mut);margin-bottom:12px;display:block}
+.bar{height:9px;border-radius:9px;background:var(--soft);overflow:hidden;display:block}.bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--g2),var(--gold));border-radius:9px}
+@media(prefers-reduced-motion:no-preference){.bar i{animation:grow 1s cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{width:0}}}
+.nums{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;gap:8px}.nums b{font-weight:800}
+.faces{display:flex;align-items:center;margin-top:12px;font-size:13px;color:var(--mut);gap:8px}
+.faces span{display:flex}.faces span i{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);margin-left:-7px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:10px;font-weight:800}
+.faces span i:first-child{margin-left:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 14px;scrollbar-width:none}
+.chip{flex:none;padding:9px 15px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:600;min-height:40px}
+.chip.on{background:var(--g);color:#fff}
+.search{margin:4px 18px 14px;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:16px;padding:0 14px}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-height:48px;outline:none}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--phone);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);padding:6px;min-height:52px}
+.tabs button.on{color:var(--g2)}
+/* detail */
+.hero{position:relative}.hero .ph{height:270px}
+.back{width:44px;height:44px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;position:absolute;top:16px;left:14px;color:#16342a;z-index:2}
+.share{left:auto;right:14px}
+.pad{padding:18px}
+.pad h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.big{display:flex;align-items:baseline;gap:8px;margin:16px 0 8px;flex-wrap:wrap}.big b{font-size:30px;font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kpis div{background:var(--soft);border-radius:16px;padding:10px 12px}.kpis b{display:block;font-size:18px;font-weight:800}.kpis span{font-size:12px;color:var(--mut)}
+.box{background:var(--soft);border-radius:22px;padding:16px;margin-top:16px}
+.box h3{font-size:17px;font-weight:800;margin-bottom:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:5px 0}.chk svg{flex:none;margin-top:2px}
+.thanks{background:var(--gs);border-radius:22px;padding:16px;margin-top:16px;position:relative}
+.thanks q{display:block;font-size:16px;line-height:1.45;quotes:none;font-weight:500}
+.thanks small{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
+.st{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.st:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--g2);color:#fff}
+.dot.wait{background:var(--line);color:var(--mut)}
+.st h5{margin:2px 0;font-size:15px}.st p{margin:0;font-size:14px;color:var(--mut)}
+.doc{display:flex;gap:10px;align-items:center;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:13px;width:100%;text-align:left}
+.doc i{width:42px;height:42px;border-radius:10px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;color:#fff;background:var(--g2)}
+.cta{position:sticky;bottom:0;padding:12px 18px 14px;background:linear-gradient(transparent,var(--phone) 30%);display:flex;gap:10px}
+.btn{width:100%;min-height:56px;border-radius:18px;background:var(--g);color:#fff;font-weight:800;font-size:17px;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.sq{width:56px;flex:none;background:var(--soft);color:var(--ink);display:grid;place-items:center}
+/* sheet */
+.sheet{position:absolute;inset:0;background:#0b1a1380;display:flex;align-items:flex-end;z-index:5}
+.sh{background:var(--phone);width:100%;border-radius:28px 28px 0 0;padding:10px 18px 22px;max-height:94%;overflow-y:auto}
+@media(prefers-reduced-motion:no-preference){.sh{animation:up .28s ease-out}@keyframes up{from{transform:translateY(50px);opacity:.4}}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--soft);border-radius:16px;padding:4px;margin:14px 0}
+.seg button{min-height:44px;border-radius:12px;font-weight:700;font-size:14px}.seg button.on{background:var(--card);box-shadow:0 2px 8px #0002}
+.amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.amts button{min-height:52px;border-radius:14px;border:2px solid var(--line);font-weight:800;font-size:15px}
+.amts button.on{border-color:var(--g2);background:var(--soft)}
+.inp{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px}
+.inp input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-height:50px;outline:none}
+.gives{display:flex;gap:12px;align-items:center;background:var(--gs);border-radius:18px;padding:14px;margin-top:14px;font-size:15px;line-height:1.35}
+.gives b{font-size:22px;font-weight:900;flex:none;color:light-dark(#7a5410,#f3cf85)}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.pay button{min-height:52px;border-radius:14px;border:2px solid var(--line);font-weight:700;font-size:14px}
+.pay button.on{border-color:var(--g2)}
+.done{text-align:center;padding:16px 6px 6px}.done img{width:110px;height:110px;border-radius:30px;margin:0 auto}
+.done h2{font-size:28px;font-weight:900;margin:14px 0 8px}.done p{color:var(--mut);margin:0 0 16px}
+.lvup{display:flex;gap:12px;align-items:center;text-align:left;background:var(--g);color:#fff;border-radius:18px;padding:14px;margin-bottom:14px}
+.lvup b{font-size:16px}.lvup span{font-size:13px;opacity:.85;display:block}
+.leaves{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:7}
+.leaves i{position:absolute;top:-30px;width:16px;height:16px;background:var(--gold);border-radius:0 100% 0 100%;opacity:.9}
+@media(prefers-reduced-motion:no-preference){.leaves i{animation:fall linear forwards}@keyframes fall{to{transform:translateY(900px) rotate(540deg);opacity:0}}}
+/* story viewer */
+.sv{position:absolute;inset:0;z-index:8;background:#0b1a13;color:#fff;display:flex;flex-direction:column}
+.sv .bars{display:flex;gap:4px;padding:14px 12px 8px}.sv .bars span{flex:1;height:3px;border-radius:3px;background:#ffffff40;overflow:hidden}
+.sv .bars span i{display:block;height:100%;width:0;background:#fff}
+.sv .bars span.d i{width:100%}
+@media(prefers-reduced-motion:no-preference){.sv .bars span.a i{animation:sb 5s linear forwards}@keyframes sb{to{width:100%}}}
+.sv .bars span.a i{width:100%}
+@media(prefers-reduced-motion:no-preference){.sv .bars span.a i{width:0}}
+.sv .hd{display:flex;align-items:center;gap:10px;padding:4px 14px}.sv .hd b{flex:1;font-size:15px}
+.sv .hd .x{width:44px;height:44px;display:grid;place-items:center;color:#fff}
+.sv .body{flex:1;position:relative;margin:10px 12px;border-radius:24px;overflow:hidden}
+.sv .body .ph{position:absolute;inset:0}
+.sv .body .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,#000c)}
+.sv .txt{position:absolute;left:18px;right:18px;bottom:20px}.sv .txt h3{font-size:26px;font-weight:900;margin-bottom:8px}.sv .txt p{margin:0;opacity:.9}
+.sv .nav{position:absolute;inset:0;display:grid;grid-template-columns:1fr 2fr}
+.sv .foot{padding:6px 12px 16px}
+.sv .foot .btn{background:var(--gold);color:#2d2006}
+/* profile */
+.pro{display:flex;gap:14px;align-items:center;padding:18px}
+.me{width:64px;height:64px;border-radius:50%;background:var(--g2);color:#fff;display:grid;place-items:center;font-weight:900;font-size:26px}
+.pro h2{font-size:22px;font-weight:800}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 18px 18px}
+.stat div{background:var(--soft);border-radius:18px;padding:12px}.stat b{display:block;font-size:20px;font-weight:900}.stat span{font-size:12px;color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 18px 18px}
+.bd{display:grid;justify-items:center;gap:6px;text-align:center;font-size:12px;font-weight:600;line-height:1.2}
+.bd span{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--gs);color:light-dark(#7a5410,#f3cf85)}
+.bd.off{opacity:.45}.bd.off span{background:var(--soft);color:var(--mut)}
+.fam{margin:0 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.fam .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fam h3{font-size:17px;font-weight:800}
+.fm{display:flex;gap:10px;margin-top:12px}.fm div{display:grid;justify-items:center;gap:4px;font-size:12px}
+.fm i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+.fm .plus{background:var(--soft);color:var(--mut);border:2px dashed var(--line)}
+.sw{position:relative;width:52px;height:32px;border-radius:99px;background:var(--line);flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--g2)}.sw.on::after{left:24px}
+.my{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;width:100%;text-align:left;display:block}
+.my .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.my h4{font-size:15px;line-height:1.3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 6px}.steps i{height:6px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--g2)}
+.my small{font-size:13px;color:var(--mut)}
+/* reports */
+.post{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.post .ph{height:220px}
+.post .pb{padding:14px 16px}.post h4{font-size:17px;margin-bottom:4px}.post p{margin:0;font-size:14px;color:var(--mut)}
+.post .meta{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:10px}
+.ava{width:32px;height:32px;border-radius:50%;background:var(--g2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts button{display:flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:700}
+.acts button.on{background:var(--gs);color:light-dark(#7a5410,#f3cf85)}
+.reg{display:flex;flex-direction:column}
+.regwel{flex:1;display:grid;place-items:center;align-content:center;text-align:center;padding:30px 28px 10px;gap:10px;background:radial-gradient(circle at 50% 35%,var(--gs),transparent 70%)}
+.regwel img{width:150px;height:150px;border-radius:40px;box-shadow:0 20px 40px -20px #1f4d3a66}
+.regwel h1{font-size:44px;font-weight:900;color:var(--g2)}.regwel p{margin:0;color:var(--mut);max-width:22em}
+.regact{display:grid;gap:10px;padding:18px}
+.lbl{display:block;font-size:14px;font-weight:700;margin-top:16px}
+.sh3{font-size:15px;font-weight:800;margin:20px 0 8px;color:var(--mut)}
+.setbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px}
+.setrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.setrow:last-child{border:0}
+.setrow b{font-weight:600}
+.safe{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:18px;padding:14px;font-size:14px;line-height:1.4}.safe svg{flex:none;color:var(--g2)}
+.apbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 18px}
+.apbar span{font-size:12px;font-weight:700;color:var(--mut);border-top:4px solid var(--line);padding-top:6px}.apbar span.on{border-color:var(--g2);color:var(--ink)}
+.stc{flex:none;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+.link{color:var(--mut);font-size:14px;font-weight:600;text-decoration:underline;min-height:44px}
+.bd{border:0}.bd .mini{display:block;width:44px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.bd .mini i{display:block;height:100%;background:var(--gold)}
+.seg:has(>button:nth-child(3)){grid-template-columns:1fr 1fr 1fr}
+.bgg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 2px}
+.bgg span{border-radius:12px;padding:6px 4px;text-align:center;font-size:11px;line-height:1.2;background:var(--soft);border-top:4px solid var(--c);color:var(--mut)}
+.bgg span b{display:block;font-size:15px;color:var(--ink)}.bgg span.me{outline:2px solid var(--g2)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.ba>div{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}.ba .ph{height:140px;border-radius:16px;overflow:hidden}
+.soon{margin:0 18px 18px;display:flex;gap:12px;align-items:center;background:var(--gs);border-radius:20px;padding:14px;width:calc(100% - 36px);text-align:left}
+.soon svg{flex:none;color:light-dark(#7a5410,#f3cf85)}
+.tabs{grid-template-columns:repeat(5,1fr)!important}.tabs button{font-size:11px!important;padding:6px 2px!important}
+.stat b{font-size:17px!important;white-space:nowrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 18px 18px}
+.duo button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;min-height:72px}
+.duo button>svg{flex:none;color:var(--g2)}.duo b{display:block;font-size:15px;line-height:1.2}.duo .note{display:block;line-height:1.25}
+.toast{position:absolute;left:18px;right:18px;bottom:84px;background:var(--ink);color:var(--phone);padding:12px 16px;border-radius:14px;font-size:14px;z-index:9}
+.ib em{position:absolute;top:0;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;font-style:normal;display:grid;place-items:center;padding:0 5px;border:2px solid var(--phone)}
+.chrow{display:flex;gap:12px;align-items:center}
+.chrow .tx{flex:1;min-width:0}
+.chrow .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrow .rt{display:grid;justify-items:end;gap:4px;font-size:12px;color:var(--mut)}
+.un{min-width:22px;height:22px;border-radius:11px;background:var(--g2);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.msgs{padding:10px 14px 14px;display:flex;flex-direction:column;gap:7px}
+.bub{max-width:82%;padding:8px 13px 6px;border-radius:18px 18px 18px 6px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.35;align-self:flex-start;overflow-wrap:anywhere}
+.bub.mine{align-self:flex-end;background:var(--g);color:#fff;border-color:transparent;border-radius:18px 18px 6px 18px}
+.bub small{display:block;font-size:11px;opacity:.65;text-align:right;margin-top:1px}
+.bub .who{display:block;font-size:12.5px;font-weight:800;color:var(--g2);margin-bottom:1px}
+.bub .ph{margin:4px 0 2px;border-radius:12px;min-height:150px}
+.sysm{align-self:center;text-align:center;font-size:12.5px;color:var(--mut);background:var(--soft);padding:6px 12px;border-radius:12px;max-width:92%;line-height:1.35}
+.warnm{align-self:stretch;display:flex;gap:10px;align-items:flex-start;background:light-dark(#fbe3e1,#3a1f1d);border-radius:16px;padding:11px 12px;font-size:13.5px;line-height:1.4}
+.warnm svg{flex:none;color:var(--red)}
+.voice{display:flex;align-items:center;gap:10px;min-width:180px;text-align:left;color:inherit}
+.voice .pl{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}
+.voice .bars{display:flex;gap:3px;align-items:center;flex:1}.voice .bars i{width:3px;border-radius:2px;background:var(--g2);opacity:.7}
+.mcard{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 11px;margin:4px 0 2px;font-size:14px;line-height:1.3}
+.mcard b{display:block}.mcard .bar{margin-top:6px}
+.qrs{flex:none;display:flex;gap:8px;overflow-x:auto;padding:6px 12px 0;scrollbar-width:none}
+.qrs .chip{min-height:36px;padding:7px 13px;font-size:13.5px}
+.composer{flex:none;display:flex;gap:8px;align-items:center;padding:8px 12px 12px;background:var(--phone)}
+.composer input{flex:1;min-width:0;border:2px solid var(--line);border-radius:22px;padding:0 15px;min-height:46px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);outline:none}
+.composer input:focus{border-color:var(--g2)}
+.send{width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}
+.chtop{border-bottom:1px solid var(--line);padding-bottom:10px;flex:none}
+.chtop .t b{font-size:16px!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro">
+    <div class="brand"><img src="logo.jpg" alt="">Meiir</div>
+    <h1>Добро, которое видно и которое растёт</h1>
+    <p>Кликабельный прототип. Здесь не просто список фондов: каждый день есть что посмотреть, кому помочь за один тап и куда дошли ваши деньги.</p>
+    <ul>
+      <li><b></b><span>Регистрация по телефону или eGov. Язык меняется сразу: қазақша, русский, English.</span></li>
+      <li><b></b><span>Главная: сторис фондов, садака в 1 тап, живая лента, напоминания о важных датах.</span></li>
+      <li><b></b><span>«Помощь»: донорство крови, волонтёрство с пожилыми, вещи и еда.</span></li>
+      <li><b></b><span>Пожертвование разово, ежемесячно или по пятницам, от себя, от семьи или в честь кого-то, можно анонимно.</span></li>
+      <li><b></b><span>Профиль: дерево Meiir, 22 награды, семья с общей копилкой, друзья, заявки на сбор с документами.</span></li>
+      <li><b></b><span>Закрытые сборы показывают отчёт «до и после». Фото сделаны в Gemini; кнопкой «Фото» можно поставить свою картинку.</span></li>
+      <li><b></b><span>Зекет: калькулятор с нисабом и распределение по проверенным сборам. Компании удваивают пожертвования сотрудников.</span></li>
+      <li><b></b><span>Чаты: с фондами сборов, которым вы помогли (слова семье передаёт куратор), с семьёй и друзьями. Meiir прячет номера и ловит просьбы перевести на карту.</span></li>
+      <li><b></b><span>В настройках «Демо: войти как» показывает кабинет модератора (проверка заявок, жалобы) и кабинет фонда (отчёты «до и после»).</span></li>
+    </ul>
+    <p class="note">Сборы, люди и фонды вымышлены. Платежи не проводятся. Вставленные фото хранятся только в вашем браузере. Казахский перевод черновой, на проверке.</p>
+  </section>
+  <div class="phone" id="app"></div>
+</div>
+<input type="file" id="file" accept="image/*,application/pdf" hidden>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2f6b4f"/><path d="M5.5 10.5 8.5 13.5 14.5 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fm=n=>Math.round(n).toLocaleString("ru-RU")+" ₸";
+/* ---------- i18n: texts live in i18n.csv (Русский | Қазақша | English) ---------- */
+const T={};
+function t(s,v){const L=S&&S.set?S.set.lang:"ru";let r=(L!=="ru"&&T[s]&&T[s][L])||s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);return r}
+const te=(s,v)=>esc(t(s,v));
+function parseCSV(txt){const rows=[];let row=[],f="",q=false;for(let i=0;i<txt.length;i++){const c=txt[i];
+ if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!=="\r")f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+const ic=(d,s=24,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={
+ home:ic('<path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/>'),
+ find:ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+ rep:ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+ me:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
+ back:ic('<path d="M15 5l-7 7 7 7"/>',22,2.4),
+ share:ic('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6h14v-6"/>',22,2.2),
+ bell:ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',22),
+ x:ic('<path d="M6 6l12 12M18 6L6 18"/>',24,2.4),
+ cam:ic('<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>',14,2.2),
+ camB:ic('<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>',26,1.6),
+ chk:ic('<path d="M5 12.5l4 4 10-10"/>',14,3),
+ clock:ic('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',14,2.4),
+ flame:ic('<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 2 0-2 0-4 0-6z"/>',16,2),
+ heart:ic('<path d="M12 21c-5-4-9-7-9-11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-4 7-9 11z"/>',18,2),
+ shield:ic('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',22,2),
+ gear:ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',22,2),
+ mask:ic('<path d="M3 8c3-2 6-2 9 0 3-2 6-2 9 0v3c0 4-3 7-6 7-2 0-3-2-3-2s-1 2-3 2c-3 0-6-3-6-7z"/><circle cx="8" cy="11" r="1.5"/><circle cx="16" cy="11" r="1.5"/>',20,1.8),
+ sprout:ic('<path d="M12 21V11"/><path d="M12 13c-5 0-7-3-7-7 4 0 7 2 7 7zM12 11c0-4 3-7 7-7 0 4-2 7-7 7z"/>',26,1.8),
+ moon:ic('<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',26,1.8),
+ users:ic('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.3 1.3 5 4"/>',26,1.8),
+ star:ic('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',26,1.8),
+ cal:ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',26,1.8),
+ paw:ic('<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-6 4-5 7 1 2 4 0 5 0s4 2 5 0c1-3-2-7-5-7z"/>',26,1.8),
+ med:ic('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/>',26,1.8),
+ book:ic('<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/>',26,1.8),
+ house:ic('<path d="M4 11l8-6 8 6v9H4z"/><path d="M9 20v-5h6v5"/>',26,1.8),
+ cane:ic('<path d="M9 21V8a3 3 0 0 1 6 0"/><circle cx="16" cy="5" r="2"/>',26,1.8),
+ gift:ic('<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',26,1.8),
+ flag:ic('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',26,1.8),
+ sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',26,1.8),
+ chat:ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',22,2),
+ send:ic('<path d="M4 12l16-8-6 16-3-7z"/><path d="M11 13l9-9"/>',22,2.2),
+ clip:ic('<path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/>',22,2),
+ play:ic('<path d="M8 5l11 7-11 7z" fill="currentColor"/>',16,2),
+ trophy:ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',26,1.8)
+};
+const COL=["#2f6b4f","#c9822b","#3b7f8c","#8a5a9e","#b5513f","#4d6b2f","#6b5a2f"];
+const CATS=[["all","Все"],["med","Лечение"],["kids","Дети"],["old","Пожилые"],["need","Семьи"],["pets","Приюты"]];
+const C=[
+ {id:"aru",cat:"med",urg:1,title:"Операция на сердце для Аружан, 4 года",fund:"Фонд «Жүрек»",city:"Алматы",goal:4800000,raised:3920000,donors:1284,
+  who:"Аружан родилась с пороком сердца. Операцию проведёт кардиохирургический центр, нужна оплата импортного окклюдера. Операция назначена на 15 января.",
+  gives:[[1000,"10 минут работы аппарата во время операции"],[5000,"анализы перед операцией"]],
+  thanks:["Спасибо каждому, кто помог. Аружан уже знает, что после операции сможет бегать с братом.","Мама Аружан, Динара"],
+  checks:["Выписка и заключение кардиолога сверены с клиникой","Счёт выставлен клиникой, не семьёй","Деньги уходят клинике напрямую","Фонд в реестре НКО, отчётность открыта"],
+  steps:[["Сбор открыт","2 дек · проверено модератором",1],["Собираем","",1],["Оплата клинике","Счёт № 4471, ждёт полной суммы",0],["Отчёт после операции","Фото и выписка от семьи",0]],
+  docs:["Счёт клиники № 4471","Заключение кардиолога"]},
+ {id:"sem",cat:"need",urg:1,title:"Уголь на зиму для многодетной семьи из Семея",fund:"Волонтёры «Мейірім»",city:"Семей",goal:380000,raised:291000,donors:148,
+  who:"Мама и пятеро детей в частном доме с печным отоплением. Нужно 6 тонн угля до конца января.",
+  gives:[[1000,"мешок угля на сутки тепла"],[5000,"тепло для всей семьи на неделю"]],
+  thanks:["Дети больше не спят в куртках. Рахмет вам, добрые люди.","Гульмира, мама пятерых детей"],
+  checks:["Статус малообеспеченной семьи подтверждён справкой акимата","Волонтёр лично посетил семью","Уголь оплачивается поставщику напрямую"],
+  steps:[["Сбор открыт","8 дек",1],["Собираем","",1],["Оплата поставщику","Накладная на 6 т",0],["Доставка","Фото выгрузки",0]],
+  docs:["Справка акимата"]},
+ {id:"det",cat:"kids",title:"Ноутбуки для выпускников детского дома",fund:"Фонд «Болашақ балалары»",city:"Шымкент",goal:2100000,raised:1134000,donors:356,
+  who:"14 выпускников поступают в колледжи. Нужны ноутбуки для учёбы и курсы программирования.",
+  gives:[[2000,"месяц мобильного интернета для учёбы"],[5000,"курс программирования на неделю"]],
+  thanks:["Я первый в нашем доме, кто будет учиться на программиста. Спасибо, что верите в нас.","Ерлан, 17 лет"],
+  checks:["Список выпускников подтверждён детским домом","Цены сверены с двумя магазинами","Ноутбуки вручаются лично, с актом"],
+  steps:[["Сбор открыт","25 ноя",1],["Собираем","",1],["Закупка","После сбора всей суммы",0],["Вручение","Фото и акт приёма",0]],
+  docs:["Коммерческое предложение магазина"]},
+ {id:"pet",cat:"pets",title:"Корм и вакцины для приюта «Добрые лапы»",fund:"ОФ «Добрые лапы»",city:"Астана",goal:900000,raised:402000,donors:530,
+  who:"В приюте 140 собак и 60 кошек. Каждый месяц нужно 2 тонны корма и плановые прививки.",
+  gives:[[500,"день сытой жизни для одной собаки"],[2000,"прививка от бешенства"]],
+  thanks:["Бублик и Рыжая уже нашли дом. Пока ждут остальные, вы их кормите.","Команда приюта"],
+  checks:["Фонд зарегистрирован, отчёты за 6 месяцев открыты","Ветклиника выставляет счёт напрямую"],
+  steps:[["Сбор открыт","1 дек",1],["Собираем","",1],["Оплата корма","Накладная поставщика",0],["Отчёт","Фото и видео из приюта",0]],
+  docs:["Счёт ветклиники"]},
+ {id:"san",cat:"med",title:"Операция на позвоночнике для Санжара, 7 лет",fund:"Фонд «Жүрек»",city:"Шымкент",goal:2900000,raised:2900000,donors:1940,
+  who:"У Санжара был тяжёлый сколиоз. Сбор закрыт, операция прошла, сейчас он восстанавливается.",
+  gives:[[1000,"день в реабилитационном центре"],[5000,"занятие с реабилитологом"]],
+  thanks:["Санжар снова ходит в школу и играет в футбол. Вы вернули нам сына.","Папа Санжара, Бауыржан"],
+  checks:["Выписка и счёт клиники сверены","Оплата клинике подтверждена платёжным поручением","Семья прислала выписку после операции"],
+  steps:[["Сбор открыт","1 окт",1],["Собрано 100%","2 900 000 ₸",1],["Оплачено клинике","Платёжное поручение № 3310",1],["Отчёт получен","Выписка и фото после операции",1]],
+  after:[["Сбор завершён","2 ноя · 2 900 000 ₸ от 1 940 человек"],["Оплачено клинике","5 ноя · платёжное поручение № 3310"],["Операция прошла успешно","14 ноя · выписка хирурга"],["Реабилитация","3 недели в реабилитационном центре"],["Итог","Санжар снова ходит в школу"]],
+  docs:["Платёжное поручение № 3310","Выписка после операции"]},
+ {id:"dom",cat:"old",title:"Тёплые полы и лекарства для дома ветеранов",fund:"КГУ «Дом ветеранов»",city:"Караганда",goal:1650000,raised:1650000,donors:612,
+  who:"62 жителя дома ветеранов. Зимой в спальном корпусе было холодно, а на лекарства по рецептам не хватало бюджета.",
+  gives:[[1000,"лекарства одному жителю на неделю"],[5000,"метр тёплого пола"]],
+  thanks:["Впервые за много зим у нас тепло. Молимся за каждого из вас.","Сауле апа, 81 год"],
+  checks:["Учреждение проверено по БИН","Смета подрядчика и рецепты сверены","Закупку подтверждает попечительский совет"],
+  steps:[["Сбор открыт","10 окт",1],["Собрано 100%","1 650 000 ₸",1],["Оплачено подрядчику","Чек и акт работ",1],["Отчёт получен","Фото корпуса, отзыв жителей",1]],
+  after:[["Сбор завершён","20 окт · 1 650 000 ₸"],["Оплачено подрядчику","25 окт · чек и договор"],["Полы уложены","10 дек · акт работ"],["Лекарства переданы","30 ноя · чек аптеки на 412 300 ₸"],["Итог","Жители вернулись в тёплые комнаты"]],
+  docs:["Чек аптеки на 412 300 ₸","Акт работ по тёплым полам"]}
+];
+const get=id=>C.find(c=>c.id===id);
+const STORIES=[
+ {id:"s1",name:"Жүрек",c:"aru",sl:[["Аружан готовится к операции","Сегодня сдали все анализы. Осталось собрать 880 000 ₸."],["Врачи говорят: шансы отличные","Операция 15 января. После неё Аружан сможет жить как обычный ребёнок."]]},
+ {id:"s2",name:"Добрые лапы",c:"pet",sl:[["Бублик нашёл дом","Полгода в приюте, и вчера его забрала семья из Астаны."],["Корма осталось на 9 дней","Каждые 500 ₸ это день сытой жизни для собаки."]]},
+ {id:"s3",name:"Мейірім",c:"sem",sl:[["Первая машина угля","Привезли 2 тонны из 6. Дома уже тепло."]]},
+ {id:"s4",name:"Дом ветеранов",c:"dom",sl:[["Тёплые полы готовы","180 м² пола. Жители вернулись в свои комнаты."],["Спасибо от Сауле апа","«Молимся за каждого из вас»"]]},
+ {id:"s5",name:"Болашақ",c:"det",sl:[["Ерлан поступил","Первый выпускник, который пойдёт учиться на программиста."]]}
+];
+const REPORTS=[
+ {id:"r0",c:"san",t:"Санжар снова ходит в школу",x:"Операция прошла успешно, позади три недели реабилитации. Вот Санжар до и после.",d:"15 дек",k:"ДО/ПОСЛЕ",r:2310,ba:1},
+ {id:"r1",c:"dom",ba:1,t:"Тёплые полы готовы",x:"В спальном корпусе уложили 180 м² тёплого пола. Акт подписан, жители вернулись в свои комнаты.",d:"14 дек",k:"АКТ",r:418},
+ {id:"r2",c:"pet",t:"Бублик нашёл дом",x:"Полгода в приюте. На ваши пожертвования его вылечили и привили, а вчера его забрала семья.",d:"13 дек",k:"ФОТО",r:972},
+ {id:"r3",c:"aru",t:"Клиника выставила счёт",x:"Счёт № 4471 на 4 800 000 ₸ проверен модератором. Деньги уйдут клинике сразу после сбора.",d:"12 дек",k:"PDF",r:233},
+ {id:"r4",c:"dom",t:"Лекарства закуплены",x:"Чек аптеки на 412 300 ₸, лекарства по 37 рецептам переданы медсестре.",d:"30 ноя",k:"ЧЕК",r:186}
+];
+const ORGS=[
+ {id:"o1",name:"КГУ «Дом ветеранов»",type:"Дом престарелых",city:"Караганда",bin:"990140003871",lic:"Госучреждение, акимат области",visit:"28 ноя 2026",rep:"Отчёт 2025 опубликован",c:"dom"},
+ {id:"o2",name:"ОФ «Добрые лапы»",type:"Приют для животных",city:"Астана",bin:"180640019245",lic:"Устав, регистрация в МЮ",visit:"2 дек 2026",rep:"Отчёты за 6 месяцев",c:"pet"},
+ {id:"o3",name:"Фонд «Жүрек»",type:"Благотворительный фонд",city:"Алматы",bin:"150240027716",lic:"Реестр НКО",visit:"19 ноя 2026",rep:"Аудит 2025",c:"aru"},
+ {id:"o4",name:"Фонд «Болашақ балалары»",type:"Помощь детским домам",city:"Шымкент",bin:"170840011532",lic:"Реестр НКО",visit:"25 ноя 2026",rep:"Отчёт 2025 опубликован",c:"det"},
+ {id:"o5",name:"Волонтёры «Мейірім»",type:"Волонтёрская группа",city:"Семей",bin:"Партнёр фонда «Жүрек»",lic:"Сборы через фонд-партнёр",visit:"8 дек 2026",rep:"Отчёты по каждому сбору",c:"sem"}
+];
+const NAMES=["Айгерим","Нурлан","Дана","Ерасыл","Мадина","Тимур","Асель","Бекзат","Жанна","Арман","Камила","Олжас","Сабина","Данияр"];
+const CITIES=["Алматы","Астана","Шымкент","Караганда","Актобе","Павлодар","Тараз","Семей","Атырау"];
+const LV=[[0,"Тұқым","семечко"],[3,"Өскін","росток"],[8,"Көшет","саженец"],[15,"Ағаш","дерево"],[30,"Бәйтерек","великое дерево"]];
+const DOCS={person:{med:["Удостоверение личности заявителя","Свидетельство о рождении или опекунство","Медицинское заключение с печатью","Выписка или справка из клиники","Счёт клиники на лечение"],
+ need:["Удостоверение личности","Справка о малообеспеченности из акимата","Справка о составе семьи","Счёт или смета поставщика"],
+ other:["Удостоверение личности","Документ, подтверждающий нужду","Счёт или смета"]},
+ org:["Справка о регистрации (БИН)","Устав или положение","Лицензия, если нужна для деятельности","Смета расходов","Контакт руководителя для звонка модератора"]};
+const APST=[["Черновик","#68786e"],["На проверке","#c9822b"],["Нужен документ","#d9534f"],["Звонок модератора","#3b7f8c"],["Опубликован","#2f6b4f"]];
+/* achievements: [id, group, title, how, icon, current(), target] */
+const catCount=k=>S.my.filter(m=>get(m.c).cat===k).length;
+const ACH=[
+ ["first","Количество","Первая садака","Сделайте первое пожертвование",I.sprout,()=>S.my.length,1],
+ ["d10","Количество","10 добрых дел","Помогите 10 раз",I.heart.replace(/18/g,"26"),()=>S.my.length,10],
+ ["d50","Количество","50 добрых дел","Помогите 50 раз",I.star,()=>S.my.length,50],
+ ["d100","Количество","Сто садака","Помогите 100 раз",I.trophy,()=>S.my.length,100],
+ ["f4","Серии","4 пятницы подряд","Давайте садака 4 пятницы подряд",I.moon,()=>S.streak,4],
+ ["f12","Серии","12 пятниц подряд","Три месяца без пропусков",I.moon,()=>S.streak,12],
+ ["f52","Серии","Год пятниц","52 пятницы подряд",I.sun,()=>S.streak,52],
+ ["m3","Серии","Верный друг","3 месяца регулярной помощи",I.cal,()=>S.my.filter(m=>m.m==="month").length*1+2,3],
+ ["med","Направления","Спасатель","3 пожертвования на лечение",I.med,()=>catCount("med"),3],
+ ["kids","Направления","Старший брат","3 пожертвования детям",I.book,()=>catCount("kids"),3],
+ ["old","Направления","Уважение к старшим","3 пожертвования пожилым",I.cane,()=>catCount("old"),3],
+ ["pets","Направления","Друг приюта","3 пожертвования приютам",I.paw,()=>catCount("pets"),3],
+ ["need","Направления","Тёплый дом","3 пожертвования семьям",I.house,()=>catCount("need"),3],
+ ["all5","Направления","Всем понемногу","Помогите во всех 5 направлениях",I.star,()=>new Set(S.my.map(m=>get(m.c).cat)).size,5],
+ ["blood","Особые","Донор крови","Запишитесь на сдачу крови",I.med,()=>S.bloodBook?1:0,1],
+ ["vol10","Особые","10 часов добра","10 часов волонтёрства",I.users,()=>S.volHours,10],
+ ["honor","Особые","Добро в честь близких","Пожертвуйте в честь кого-то",I.gift,()=>S.my.some(m=>m.honor)?1:0,1],
+ ["zakat","Особые","Зекет отдан","Распределите зекет через Meiir",I.moon,()=>S.zpaid?1:0,1],
+ ["corp","Особые","Командный игрок","Пожертвуйте с удвоением от компании",I.users,()=>S.company&&S.my.some(m=>m.match)?1:0,1],
+ ["anon","Особые","Тайная садака","3 анонимных пожертвования",I.mask.replace(/20/g,"26"),()=>S.my.filter(m=>m.anon).length,3],
+ ["close","Особые","Последний тенге","Помогите сбору, который закрылся",I.flag,()=>S.my.some(m=>get(m.c).raised+(S.extra[m.c]||0)>=get(m.c).goal)?1:0,1],
+ ["fam","Особые","Семейный круг","Помогайте вместе с семьёй",I.users,()=>1,1],
+ ["friend","Особые","Позвал друга","Пригласите друга, и он поможет",I.gift,()=>S.invited?1:0,1],
+ ["ram","Особые","Рамадан","Помогайте каждый день в Рамадан",I.moon,()=>0,30]
+];
+const achDone=a=>a[5]()>=a[6];
+
+/* photos (viewer's browser only) */
+let PH={};try{PH=JSON.parse(localStorage.getItem("meiir-ph")||"{}")}catch(e){}
+const savePH=()=>{try{localStorage.setItem("meiir-ph",JSON.stringify(PH))}catch(e){toast(t("Фото слишком большое, чтобы сохранить"))}};
+const IMG=new Set(["c-aru", "c-sem", "c-det", "c-pet", "c-san", "c-dom", "st-s1-0", "st-s1-1", "st-s2-0", "st-s2-1", "st-s3-0", "st-s4-0", "st-s4-1", "st-s5-0", "b-san", "a-san", "b-dom", "a-dom", "r-r0", "r-r2", "r-r3", "r-r4", "ch-sem-1"]);
+const phU=k=>PH[k]||(IMG.has(k)?"img/"+k+".jpg":k.startsWith("s-")&&IMG.has("st-"+k.slice(2)+"-0")?"img/st-"+k.slice(2)+"-0.jpg":"");
+function ph(key,hint,add=true){const u=phU(key);
+ return `<span class="ph${u?" has":""}" ${u?`style="background-image:url('${u}')"`:""}><span class="empty">${I.camB}<span>${te(hint)}</span></span>${add?`<span class="add" role="button" tabindex="0" data-ph="${key}">${I.cam} ${te("Фото")}</span>`:""}</span>`}
+
+const D0={tab:"home",id:null,cat:"all",q:"",sheet:null,amt:2000,custom:"",mode:"once",pay:"kaspi",done:null,story:null,anonNow:null,
+ my:[{c:"dom",a:5000,d:"12 окт",m:"once"},{c:"pet",a:1000,d:"22 ноя",m:"once",anon:1},{c:"aru",a:2000,d:"3 дек",m:"month"},{c:"sem",a:1000,d:"12 дек",m:"friday"}],
+ extra:{},seen:[],liked:[],friday:1,streak:6,invited:0,newAch:[],
+ htab:"blood",blood:"O+",bloodBook:null,volJoined:["v3"],volHours:6,frPhone:"",from:"me",honor:"",honorKind:"В честь",
+ friends:[{n:"Нурлан",lv:"Көшет",last:"Помог приюту «Добрые лапы» · вчера",col:"#c9822b"},{n:"Дана",lv:"Ағаш",last:"Сдала кровь в Алматы · 3 дня назад",col:"#8a5a9e"},{n:"Тимур",lv:"Өскін",last:"3 часа волонтёрства в доме ветеранов",col:"#3b7f8c"}],
+ family:{pot:38000,goal:100000,m:[["Вы","#2f6b4f",15000,"Админ"],["Мама","#c9822b",12000,""],["Айдана","#3b7f8c",6000,""],["Ерлан","#8a5a9e",5000,""]]},
+ zk:{cash:"",dep:"",gold:"",inv:"",owed:"",debt:"",gp:"55000"},zpick:["sem","aru"],company:null,cc:"",role:"donor",queue:null,qid:null,mc:{},rj:null,
+ reportsQ:[{c:"det",why:"Сбор уже закрыт в другом месте",n:2}],fundReq:1,fr:"",fst:"Итог",zpaid:0,
+ rem:{fri:1,ram:1,oraza:1,qurban:1,donor:1,blood:1,mom:1},
+ user:null,reg:{st:0,phone:"",code:"",name:"",city:"Алматы",egov:0},page:null,rep:null,ftab:"c",
+ ap:{st:0,type:"person",cat:"med",title:"",goal:"",docs:{},agree:0},
+ apps:[{t:"Корм для приюта «Верный друг»",st:4},{t:"Лечение для Санжара, 7 лет",st:2,need:"на выписке из больницы не читается печать, загрузите фото чётче"}],
+ set:{lang:"ru",push:1,urg:1,anon:0,tfa:1,bio:1,paycode:1},
+ chats:null,chat:null,msg:"",ctab:"all",typing:null,spamShow:0};
+let S;
+const raised=c=>c.raised+(S.extra[c.id]||0);
+const pct=c=>Math.min(100,Math.round(raised(c)/c.goal*100));
+const level=n=>{let i=0;LV.forEach((l,j)=>{if(n>=l[0])i=j});return i};
+const faces=n=>`<span>${[0,1,2,3].map(i=>`<i style="background:${COL[(n+i)%COL.length]}">${esc(t(NAMES[(n+i*3)%NAMES.length])[0])}</i>`).join("")}</span>`;
+const N=n=>n.toLocaleString("ru-RU");
+const avatar=(sz)=>PH.avatar?`<img src="${PH.avatar}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;flex:none">`:`<span class="me" style="width:${sz}px;height:${sz}px;font-size:${sz*.4}px">${esc((S.user?.name||"Ә")[0])}</span>`;
+const tg=(k,on,label,sub)=>`<div class="setrow"><span style="flex:1"><b>${te(label)}</b>${sub?`<span class="note" style="display:block">${te(sub)}</span>`:""}</span><button class="sw${on?" on":""}" data-set="${k}" aria-label="${te(label)}"></button></div>`;
+const langSeg=()=>`<div class="seg">${[["kk","Қазақша"],["ru","Русский"],["en","English"]].map(l=>`<button class="${S.set.lang===l[0]?"on":""}" data-lang="${l[0]}">${l[1]}</button>`).join("")}</div>`;
+
+function card(c){const p=pct(c);
+ return `<button class="card" data-open="${c.id}">${ph("c-"+c.id,"Здесь будет фото сбора")}<span class="tag">${I.chk} ${te("Проверено")}</span>${c.urg?`<span class="tag urg">${te("Срочно")}</span>`:''}
+ <span class="cb"><h4>${te(c.title)}</h4><span class="f">${te(c.fund)} · ${te(c.city)}</span>
+ <span class="bar"><i style="--w:${p}%"></i></span><span class="nums"><span><b>${fm(raised(c))}</b></span><span style="color:var(--mut)">${te("{p}% из {goal}",{p,goal:fm(c.goal)})}</span></span>
+ <span class="faces">${faces(c.donors)}${p>=100?te("Деньги дошли, отчёт опубликован"):te("Уже помогли: {n}",{n:N(c.donors)})}</span></span></button>`}
+
+function treeCard(){const n=S.my.length,i=level(n),nx=LV[i+1];const from=LV[i][0],to=nx?nx[0]:n;const p=nx?Math.round((n-from)/(to-from)*100):100;const R=42,L=2*Math.PI*R;
+ return `<button class="tree" data-tab="me" style="text-align:left;width:calc(100% - 36px)"><span class="lvl"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${R}" fill="none" stroke="#ffffff30" stroke-width="5"/><circle cx="46" cy="46" r="${R}" fill="none" stroke="#e0a83e" stroke-width="5" stroke-linecap="round" stroke-dasharray="${L*p/100} ${L}"/></svg><img src="logo.jpg" alt=""></span>
+ <span><h3>${te("Ваше дерево: {lv}",{lv:LV[i][1]})}</h3><p>${te("Добрых дел: {n}",{n})} · ${te(LV[i][2])}</p><span class="meter" style="display:block"><i style="width:${p}%"></i></span><small>${nx?te("Ещё {k} до уровня «{lv}»",{k:to-n,lv:nx[1]}):te("Высший уровень")}</small></span></button>`}
+
+function evHTML(e,isNew){const nm=e.anon?t("Аноним"):e.you?t("Вы"):t(e.n);return `<div class="ev${isNew?" new":""}"><span class="av" style="background:${e.anon?"#68786e":e.col}">${e.anon?I.mask:esc(nm[0])}</span><span><b>${esc(nm)}</b> <span>· ${te(e.city)}</span> · <b>${fm(e.a)}</b><br><span>${te(e.t)}</span></span></div>`}
+function randEv(){const open=C.filter(x=>pct(x)<100);const c=open[Math.floor(Math.random()*open.length)];return {n:NAMES[Math.floor(Math.random()*NAMES.length)],city:CITIES[Math.floor(Math.random()*CITIES.length)],a:[500,1000,2000,3000,5000,10000][Math.floor(Math.random()*6)],t:c.title,col:COL[Math.floor(Math.random()*COL.length)],anon:Math.random()<.2}}
+let LIVE=[];
+
+function home(){const urgent=C.filter(c=>c.urg&&pct(c)<100);const top=urgent[0]||C[0];
+ return `<div class="scr"><div class="top"><img src="logo.jpg" alt=""><span class="t"><b>${te("Сәлем, {name}",{name:S.user.name})}</b><span>${te("Пятница, время садака")}</span></span><span class="pill">${I.flame} ${S.streak}</span><button class="ib" data-page="chats" aria-label="${te("Чаты")}">${I.chat}${badge()}</button><button class="ib" aria-label="${te("Уведомления")}" data-toast="Фонд «Жүрек» опубликовал новый отчёт">${I.bell}<i></i></button></div>
+ <div class="stories">${STORIES.map(s=>`<button class="story" data-story="${s.id}"><span class="ring${S.seen.includes(s.id)?" seen":""}"><span ${phU("s-"+s.id)?`style="background-image:url('${phU("s-"+s.id)}')"`:""}>${phU("s-"+s.id)?"":esc(t(s.name)[0])}</span></span>${te(s.name)}</button>`).join("")}</div>
+ ${treeCard()}
+ <button class="soon" data-page="remind">${I.cal}<span style="flex:1"><b>${te("Сегодня пятница")}</b><br><span class="note">${te("Скоро: Рамадан, примерно с 8 февраля. Настроить напоминания")}</span></span>${I.back.replace('d="M15 5l-7 7 7 7"','d="M9 5l7 7-7 7"')}</button>
+ <div class="quick"><div class="h"><h3>${te("Садака в 1 тап")}</h3><span class="note">${S.set.anon?I.mask+" "+te("анонимно"):te("Срочно")}</span></div><p>${te(top.title)} · ${te("осталось {sum}",{sum:fm(top.goal-raised(top))})}</p>
+ <div class="qa">${[200,500,1000].map(v=>`<button data-quick="${v}" data-c="${top.id}">${N(v)} ₸</button>`).join("")}</div></div>
+ <div class="duo"><button data-page="zakat">${I.moon}<span><b>${te("Зекет")}</b><span class="note">${te("Посчитать и отдать")}</span></span></button><button data-page="comp">${I.users}<span><b>${comp()?"×"+(comp().x+1)+" "+te(comp().name):te("Компания")}</b><span class="note">${comp()?te("удваивает ваши пожертвования"):te("Работодатель добавит к вашей помощи")}</span></span></button></div>
+ <div class="sec"><h3>${te("Срочные сборы")}</h3><button data-tab="find">${te("Все")}</button></div>
+ <div class="hs">${urgent.map(card).join("")}</div>
+ <div class="sec" style="margin-top:14px"><h3>${te("Помочь не только деньгами")}</h3><button data-tab="help">${te("Все")}</button></div>
+ <div class="qa" style="margin:0 18px 6px">${[["blood","Сдать кровь",I.med],["vol","Волонтёрство",I.users],["things","Вещи и еда",I.gift]].map(x=>`<button data-tab="help" data-h="${x[0]}" style="display:grid;justify-items:center;gap:4px;padding:10px 4px;min-height:86px;font-size:13px">${x[2]}${te(x[1])}</button>`).join("")}</div>
+ <div class="sec" style="margin-top:14px"><h3>${te("Прямо сейчас")}</h3></div>
+ <div class="live"><span class="dotl"><i></i>live</span><div id="live">${LIVE.map(e=>evHTML(e)).join("")}</div></div>
+ <div class="sec"><h3>${te("Деньги дошли")}</h3><button data-tab="rep">${te("Все отчёты")}</button></div>
+ <div class="cards">${REPORTS.slice(0,1).map(post).join("")}</div>
+ <p class="note" style="padding:16px 18px 0">${te("Сборы, люди и фонды вымышлены")}</p></div>`}
+
+function find(){const q=S.q.trim().toLowerCase();const list=C.filter(c=>(S.cat==="all"||c.cat===S.cat)&&(!q||[c.title,c.fund,c.city].map(x=>x+" "+t(x)).join(" ").toLowerCase().includes(q)));
+ return `<div class="scr"><div class="top"><span class="t"><b style="font-size:26px;font-weight:900">${te("Сборы")}</b></span><button class="chip on" data-apply>+ ${te("Подать")}</button></div>
+ <label class="search">${I.find}<input id="q" placeholder="${te("Город, фонд, кому помочь")}" value="${esc(S.q)}"></label>
+ <div class="seg" style="grid-template-columns:1fr 1fr;margin:0 18px 14px"><button class="${S.ftab==="c"?"on":""}" data-ftab="c">${te("Сборы")}</button><button class="${S.ftab==="o"?"on":""}" data-ftab="o">${te("Организации")}</button></div>
+ ${S.ftab==="o"?orgs():`<div class="chips">${CATS.map(([k,v])=>`<button class="chip${S.cat===k?" on":""}" data-cat="${k}">${te(v)}</button>`).join("")}</div>
+ <div class="cards">${list.map(card).join("")||`<p class="note">${te("Ничего не нашли. Попробуйте другой город или категорию.")}</p>`}</div>`}
+ <div class="quick" style="margin-top:18px"><h3>${te("Нужна помощь?")}</h3><p>${te("Подайте сбор с документами. После проверки он появится в ленте.")}</p><button class="btn" data-apply>${te("Подать сбор")}</button></div></div>`}
+
+const stepT=(s,c)=>s==="Собираем"?t("Собрано {p}%",{p:pct(c)}):t(s);
+function detail(){const c=get(S.id),p=pct(c);const steps=c.steps.map((s,i)=>i===1&&p<100?[stepT(s[0],c),t("{sum} от {n} человек",{sum:fm(raised(c)),n:N(c.donors)}),1]:[t(s[0]),t(s[1]),s[2]]);
+ return `<div class="scr"><div class="hero">${ph("c-"+c.id,"Здесь будет фото сбора")}<button class="back" data-back aria-label="${te("Назад")}">${I.back}</button><button class="back share" data-toast="Ссылка на сбор скопирована" aria-label="${te("Поделиться")}">${I.share}</button></div>
+ <div class="pad"><span class="pill" style="margin-bottom:10px">${I.chk} ${te("Проверено Meiir")}</span>${ZOK.includes(c.id)?` <span class="pill" style="margin-bottom:10px">${I.moon.replace(/26/g,"16")} ${te("Подходит для зекета")}</span>`:""}<h2>${te(c.title)}</h2><div class="note">${te(c.fund)} · ${te(c.city)}</div>
+ <div class="big"><b>${fm(raised(c))}</b><span class="note">${te("из {goal}",{goal:fm(c.goal)})}</span></div><span class="bar"><i style="--w:${p}%"></i></span>
+ <div class="kpis"><div><b>${N(c.donors)}</b><span>${te("помогли")}</span></div><div><b>${p}%</b><span>${te("собрано")}</span></div><div><b>${p<100?fm(c.goal-raised(c)):"0 ₸"}</b><span>${te("осталось")}</span></div></div>
+ <p style="margin:0">${te(c.who)}</p>
+ <div class="thanks"><q>${te(c.thanks[0])}</q><small>${te(c.thanks[1])}</small></div>
+ ${S.my.some(m=>m.c===c.id)?`<button class="soon" style="margin:14px 0 0;width:100%" data-fchat="${c.id}">${I.chat.replace(/22/g,"26")}<span style="flex:1"><b>${te("Написать фонду")}</b><br><span class="note">${te("Вы помогли этому сбору: можно спросить фонд и передать слова поддержки семье")}</span></span></button>`:`<p class="note" style="margin:12px 0 0">${I.chat.replace(/22/g,"16")} ${te("Чат с фондом откроется после того, как вы поможете этому сбору")}</p>`}
+ <div class="box"><h3>${te("Что даст ваша помощь")}</h3>${c.gives.map(g=>`<div class="chk"><b style="flex:none;min-width:70px;color:var(--g2)">${fm(g[0])}</b><span>${te(g[1])}</span></div>`).join("")}</div>
+ <div class="box"><h3>${te("Что проверил Meiir")}</h3>${c.checks.map(x=>`<div class="chk"><svg width="20" height="20"><use href="#ok"/></svg><span>${te(x)}</span></div>`).join("")}</div>
+ <div class="box"><h3>${te("Куда идут деньги")}</h3>${steps.map(s=>`<div class="st"><span class="dot${s[2]?"":" wait"}">${s[2]?I.chk:I.clock}</span><div><h5>${esc(s[0])}</h5><p>${esc(s[1])}</p></div></div>`).join("")}
+ ${c.docs.map(d=>`<button class="doc" data-toast="Документ откроется в полной версии"><i>DOC</i><span>${te(d)}<br><span class="note">${te("Проверено модератором")}</span></span></button>`).join("")}</div>
+ ${c.after?`<div class="box"><h3>${te("Отчёт после сбора")}</h3><div class="ba" style="margin-bottom:14px"><div>${te("До")}${ph("b-"+c.id,"Фото до")}</div><div>${te("После")}${ph("a-"+c.id,"Фото после")}</div></div>${c.after.map((s,i)=>`<div class="st"><span class="dot">${I.chk}</span><div><h5>${te(s[0])}</h5><p>${te(s[1])}</p></div></div>`).join("")}</div>`:""}
+ <div class="safe" style="margin-top:16px">${I.shield}<span>${te("Помогайте только через Meiir. Если вам пишут от имени этого сбора и просят перевод на личную карту, это мошенники.")}</span></div>
+ <button class="link" data-report style="margin-top:8px">${te("Пожаловаться на сбор")}</button>
+ </div>${p<100?`<div class="cta"><button class="btn sq" data-toast="Напомним в пятницу" aria-label="${te("Напомнить")}">${I.bell}</button><button class="btn" data-help>${te("Помочь")}</button></div>`:`<div class="cta"><button class="btn alt" data-tab="rep">${te("Сбор закрыт · смотреть отчёт")}</button></div>`}</div>`}
+
+const modeT=m=>m==="month"?t("каждый месяц"):m==="friday"?t("по пятницам"):"";
+function donate(){const c=get(S.id);const a=S.custom?+S.custom||0:S.amt;const anon=S.anonNow??S.set.anon;
+ if(S.done){const n=S.my.length,i=level(n),up=level(n-1)<i;const na=S.newAch.map(id=>ACH.find(x=>x[0]===id));
+  return `<div class="sheet"><div class="sh"><div class="grab"></div><div class="done"><img src="logo.jpg" alt=""><h2>${te("Рахмет!")}</h2>
+  <p>${te("{sum} на «{title}». Пришлём уведомление, когда деньги дойдут, с чеком и фото.",{sum:fm(S.done.a)+(S.done.m!=="once"?" "+modeT(S.done.m):""),title:t(c.title)})}${S.done.anon?"<br>"+te("Ваше имя скрыто: в ленте и у получателя вы «Аноним».") : ""}${S.done.from==="fam"?"<br>"+te("От всей семьи. Общая копилка: {sum}",{sum:fm(S.family.pot)}):S.done.from==="honor"&&S.done.honor?"<br>"+te("Получатель увидит: «{kind} {name}»",{kind:t(S.done.hk),name:S.done.honor}):""}</p>
+  ${S.lastMatch?`<div class="lvup" style="background:var(--g2)">${I.users}<span><b>${te("+{sum} от «{name}»",{sum:fm(S.lastMatch),name:t(comp().name)})}</b><span>${te("Ваша компания удвоила пожертвование")}</span></span></div>`:""}
+  ${na.map(x=>`<div class="lvup" style="background:var(--gold);color:#2d2006">${x[4]}<span><b>${te("Новая награда: {name}",{name:t(x[2])})}</b><span>${te(x[3])}</span></span></div>`).join("")}
+  <div class="lvup">${I.sprout}<span><b>${up?te("Новый уровень: {lv}!",{lv:LV[i][1]}):te("Ваше дерево выросло. Добрых дел: {n}",{n})}</b><span>${up?te("Ваше дерево Meiir стало больше"):te("Серия: {n} пятниц подряд",{n:S.streak})}</span></span></div>
+  <button class="btn" data-goto-my>${te("Смотреть путь моих денег")}</button><div style="height:8px"></div><button class="btn alt" data-invite>${te("Позвать друзей")}</button><div style="height:8px"></div><button class="btn alt" data-close>${te("Закрыть")}</button></div></div></div>`}
+ const g=c.gives.slice().reverse().find(x=>a>=x[0])||c.gives[0];
+ return `<div class="sheet" data-close-bg><div class="sh"><div class="grab"></div><h3 style="font-size:22px;font-weight:900">${te("Помочь")}</h3><div class="note">${te(c.title)}</div>
+ <div class="seg"><button class="${S.mode==="once"?"on":""}" data-mode="once">${te("Разово")}</button><button class="${S.mode==="month"?"on":""}" data-mode="month">${te("Ежемесячно")}</button><button class="${S.mode==="friday"?"on":""}" data-mode="friday">${te("По пятницам")}</button></div>
+ <div class="amts">${[500,1000,2000,5000].map(v=>`<button class="${!S.custom&&S.amt===v?"on":""}" data-amt="${v}">${N(v)}</button>`).join("")}</div>
+ <label class="inp"><input id="custom" inputmode="numeric" placeholder="${te("Другая сумма")}" value="${esc(S.custom)}"><span class="note">₸</span></label>
+ <div class="gives"><b>${fm(a)}</b><span>${a>=g[0]?te("это {what}",{what:t(g[1])}):te("любая сумма помогает собрать на: {what}",{what:t(g[1])})}</span></div>
+ <h3 class="sh3">${te("От кого")}</h3><div class="seg" style="margin:0">${[["me","От меня"],["fam","От семьи"],["honor","В честь кого-то"]].map(x=>`<button class="${S.from===x[0]?"on":""}" data-from="${x[0]}">${te(x[1])}</button>`).join("")}</div>
+ ${S.from==="honor"?`<div class="chips" style="padding:10px 0 0">${["В честь","В память о","Подарок для"].map(k=>`<button class="chip${S.honorKind===k?" on":""}" data-hk="${k}">${te(k)}</button>`).join("")}</div><label class="inp"><input id="honor" placeholder="${te("Имя человека")}" value="${esc(S.honor)}"></label><p class="note" style="margin:6px 0 0">${te("Получатель увидит: «{kind} {name}»",{kind:t(S.honorKind),name:S.honor||"…"})}</p>`:S.from==="fam"?`<p class="note" style="margin:8px 0 0">${te("Спишем из копилки семьи: {sum}",{sum:fm(S.family.pot)})}</p>`:""}
+ <div class="setbox" style="margin-top:12px"><div class="setrow">${I.mask}<span style="flex:1"><b>${te("Анонимно")}</b><span class="note" style="display:block">${te("Скрыть моё имя в ленте и от получателя")}</span></span><button class="sw${anon?" on":""}" data-anon aria-label="${te("Анонимно")}"></button></div></div>
+ <div class="pay">${[["kaspi","Kaspi"],["halyk","Halyk"],["card","Карта"]].map(p=>`<button class="${S.pay===p[0]?"on":""}" data-pay="${p[0]}">${te(p[1])}</button>`).join("")}</div>
+ <button class="btn" data-pay-go ${a<100?"disabled style='opacity:.5'":""}>${te("Пожертвовать {sum}",{sum:fm(a)})}${S.mode!=="once"?" "+esc(modeT(S.mode)):""}</button>
+ <p class="note" style="text-align:center;margin:10px 0 0">${te(c.cat==="med"?"100% идёт клинике напрямую. Прототип: деньги не списываются":"100% идёт получателю напрямую. Прототип: деньги не списываются")}</p></div></div>`}
+
+function post(r){const c=get(r.c);const on=S.liked.includes(r.id);
+ return `<article class="post">${r.ba&&IMG.has("r-"+r.id)?ph("r-"+r.id,"Здесь будет фото из отчёта"):""}${r.ba?`<div class="ba" style="margin:0;padding:8px"><div>${te("До")}${ph("b-"+r.c,"Фото до")}</div><div>${te("После")}${ph("a-"+r.c,"Фото после")}</div></div>`:ph("r-"+r.id,"Здесь будет фото из отчёта")}<div class="pb"><div class="meta"><span class="ava">${esc(t(c.fund).replace(/[^А-ЯЁӘҒҚҢӨҰҮҺІA-Z]/g,"")[0]||"M")}</span>${te(c.fund)} · ${te(r.d)}</div><h4>${te(r.t)}</h4><p>${te(r.x)}</p>
+ <div class="acts"><button class="${on?"on":""}" data-like="${r.id}">${I.heart} ${te("Рахмет")} ${N(r.r+(on?1:0))}</button><button data-open="${c.id}">${te(r.k)} · ${te("к сбору")}</button></div></div></article>`}
+function reports(){return `<div class="scr"><div class="top"><span class="t"><b style="font-size:26px;font-weight:900">${te("Отчёты")}</b><span>${te("Чеки, акты, фото и благодарности")}</span></span></div>
+ <div class="cards">${REPORTS.map(post).join("")}</div></div>`}
+
+function achGrid(list){return `<div class="badges">${list.map(a=>{const cur=Math.min(a[5](),a[6]),ok=cur>=a[6];return `<button class="bd${ok?"":" off"}" data-ach="${a[0]}"><span>${a[4]}</span>${te(a[2])}${ok?"":`<i class="mini"><i style="width:${Math.round(cur/a[6]*100)}%"></i></i>`}</button>`}).join("")}</div>`}
+function me(){const tot=S.my.reduce((s,m)=>s+m.a,0);const n=S.my.length;const got=ACH.filter(achDone).length;
+ return `<div class="scr"><div class="pro">${avatar(64)}<span style="flex:1"><h2>${esc(S.user.name)}</h2><span class="note">${te(S.user.city)} · ${te("с Meiir с октября 2026")}</span>${S.user.egov?`<br><span class="pill" style="margin-top:4px;padding:4px 9px">${I.chk} ${te("Личность подтверждена")}</span>`:""}</span><button class="ib" data-page="chats" aria-label="${te("Чаты")}">${I.chat}${badge()}</button><button class="ib" data-page="settings" aria-label="${te("Настройки")}">${I.gear}</button></div>
+ ${treeCard()}
+ <div class="stat"><div><b>${fm(tot)}</b><span>${te("отдано")}</span></div><div><b>${n}</b><span>${te("добрых дел")}</span></div><div><b>${S.streak}</b><span>${te("пятниц подряд")}</span></div></div>
+ <div class="fam" style="display:flex;align-items:center;gap:14px"><span style="flex:1"><h3>${te("Пятничная садака")}</h3><span class="note">${te("Каждую пятницу 1 000 ₸ в самый срочный сбор")}</span></span><button class="sw${S.friday?" on":""}" data-friday aria-label="${te("Пятничная садака")}"></button></div>
+ <div class="fam" style="display:flex;align-items:center;gap:14px"><span style="flex:1"><h3>${te("Помогать анонимно")}</h3><span class="note">${te("По умолчанию скрывать моё имя. Можно менять при каждом пожертвовании.")}</span></span><button class="sw${S.set.anon?" on":""}" data-set="anon" aria-label="${te("Помогать анонимно")}"></button></div>
+ <div class="fam"><div class="row"><h3>${te("Семья")}</h3><span class="pill">${te("{sum} вместе",{sum:fm(38000)})}</span></div><p class="note" style="margin:6px 0 0">${te("Помогаете вместе и видите общее дерево семьи")}</p>
+ <div class="fm">${[["Вы","#2f6b4f"],["Мама","#c9822b"],["Айдана","#3b7f8c"],["Ерлан","#8a5a9e"]].map(f=>`<div><i style="background:${f[1]}">${esc(t(f[0])[0])}</i>${te(f[0])}</div>`).join("")}<div><button class="plus" data-invite style="width:44px;height:44px;border-radius:50%;font-size:22px">+</button>${te("Пригласить")}</div></div>
+ <button class="btn alt" style="margin-top:12px;min-height:46px" data-page="family">${te("Открыть копилку семьи")}</button></div>
+ ${friendsHTML()}
+ <div class="duo" style="margin-top:16px"><button data-page="zakat">${I.moon}<span><b>${te("Зекет")}</b><span class="note">${S.zpaid?te("Отдано {sum}",{sum:fm(S.zpaid)}):te("Посчитать и отдать")}</span></span></button><button data-page="comp">${I.users}<span><b>${te("Компания")}</b><span class="note">${comp()?te(comp().name):te("Не подключена")}</span></span></button></div>
+ <button class="soon" style="margin-top:0" data-page="remind">${I.cal}<span style="flex:1"><b>${te("Важные даты")}</b><br><span class="note">${te("Пятница, Рамадан, айты, дни рождения")}</span></span></button>
+ ${appsHTML()}
+ <div class="sec" style="margin-top:14px"><h3>${te("Награды")}</h3><button data-page="ach">${te("{a} из {b}",{a:got,b:ACH.length})}</button></div>
+ ${achGrid(ACH.slice().sort((x,y)=>achDone(y)-achDone(x)).slice(0,8))}
+ <div class="sec"><h3>${te("Куда дошли мои деньги")}</h3></div>
+ <div class="cards">${S.my.slice().reverse().map(m=>{const c=get(m.c);const k=c.steps.filter(s=>s[2]).length;const last=c.steps[k-1];const next=c.steps[k];
+  return `<button class="my" data-open="${c.id}"><span class="row"><h4>${te(c.title)}</h4><b style="flex:none">${fm(m.a)}</b></span>
+  <span class="steps">${c.steps.map((s,i)=>`<i class="${i<k?"on":""}"></i>`).join("")}</span>
+  <small>${k===4?te("Дошло.")+" ":""}${esc(stepT(last[0],c))}${next?" · "+te("дальше: {s}",{s:t(next[0]).toLowerCase()}):" · "+te("отчёт опубликован")}</small><br><small>${te(m.d)}${m.m!=="once"?" · "+esc(modeT(m.m)):""}${m.anon?" · "+te("анонимно"):""}</small></button>`}).join("")}</div></div>`}
+
+function achPage(){const groups=["Серии","Количество","Направления","Особые"];
+ return `<div class="scr"><div class="top"><button class="ib" data-page-close aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:20px">${te("Награды")}</b><span>${te("Открыто {a} из {b}",{a:ACH.filter(achDone).length,b:ACH.length})}</span></span></div>
+ ${groups.map(g=>`<div class="sec"><h3>${te(g)}</h3></div>${achGrid(ACH.filter(a=>a[1]===g))}`).join("")}</div>`}
+function achSheet(id){const a=ACH.find(x=>x[0]===id);const cur=Math.min(a[5](),a[6]),ok=cur>=a[6];
+ return `<div class="sheet" data-close-bg><div class="sh" style="text-align:center"><div class="grab"></div><div class="bd${ok?"":" off"}" style="font-size:15px"><span style="width:88px;height:88px;border-radius:26px">${a[4]}</span></div>
+ <h3 style="font-size:22px;font-weight:900;margin-top:12px">${te(a[2])}</h3><p class="note">${te(a[3])}</p>
+ <span class="bar" style="margin:14px 0 6px"><i style="--w:${Math.round(cur/a[6]*100)}%"></i></span><p class="note" style="margin:0 0 16px">${ok?te("Получено"):te("Прогресс: {a} из {b}",{a:cur,b:a[6]})}</p>
+ <button class="btn alt" data-close>${te("Закрыть")}</button></div></div>`}
+
+function reg(){const r=S.reg;
+ const head=`<div class="top">${r.st?`<button class="ib" data-reg-back aria-label="${te("Назад")}">${I.back}</button>`:""}<span class="t"></span><span class="note">${r.st?te("Шаг {a} из {b}",{a:r.st,b:3}):""}</span></div>`;
+ if(r.st===0)return `<div class="scr reg"><div style="padding:14px 18px 0">${langSeg()}</div><div class="regwel"><img src="logo.jpg" alt=""><h1>Meiir</h1><p>${te("Помогайте тем, кто правда нуждается. Каждый сбор проверен по документам, по каждому тенге есть отчёт.")}</p></div>
+  <div class="regact"><button class="btn" data-reg-next>${te("Войти по номеру телефона")}</button><button class="btn alt" data-egov>${te("Войти через eGov Mobile")}</button>
+  <p class="note" style="text-align:center">${te("Продолжая, вы принимаете правила сервиса и политику конфиденциальности")}</p></div></div>`;
+ if(r.st===1){const ok=r.phone.replace(/\D/g,"").length===10;return `<div class="scr reg">${head}<div class="pad"><h2>${te("Ваш номер телефона")}</h2><p class="note">${te("Пришлём SMS с кодом. Один номер, один аккаунт: так мы защищаемся от фейковых профилей.")}</p>
+  <label class="inp"><span style="font-weight:700">+7</span><input id="reg-phone" inputmode="tel" autocomplete="tel-national" placeholder="707 123 45 67" value="${esc(r.phone)}"></label>
+  <button class="btn" style="margin-top:16px${ok?"":";opacity:.5"}" data-reg-next ${ok?"":"disabled"}>${te("Получить код")}</button></div></div>`}
+ if(r.st===2){const ok=r.code.length===4;return `<div class="scr reg">${head}<div class="pad"><h2>${te("Код из SMS")}</h2><p class="note">${te("Отправили на +7 {phone}. Никому не говорите этот код, даже «сотрудникам Meiir».",{phone:r.phone})}</p>
+  <label class="inp"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="• • • •" value="${esc(r.code)}" style="letter-spacing:.5em;font-size:22px;font-weight:800;text-align:center"></label>
+  <p class="note">${te("Прототип: подойдёт любой код из 4 цифр. Отправить снова через 0:42")}</p>
+  <button class="btn" style="margin-top:8px${ok?"":";opacity:.5"}" data-reg-next ${ok?"":"disabled"}>${te("Подтвердить")}</button></div></div>`}
+ const ok=r.name.trim().length>1;
+ return `<div class="scr reg">${head}<div class="pad"><h2>${te("Расскажите о себе")}</h2><p class="note">${te("Имя видят фонды и получатели в благодарностях. Можно помогать анонимно, это включается в настройках.")}</p>
+  <div style="display:flex;align-items:center;gap:14px;margin:16px 0">${avatar(72)}<button class="btn alt" style="width:auto;padding:0 18px;min-height:48px" data-ph="avatar">${PH.avatar?te("Сменить фото"):te("Добавить фото")}</button></div>
+  <label class="lbl" for="reg-name">${te("Имя")}</label><label class="inp" style="margin-top:6px"><input id="reg-name" autocomplete="given-name" placeholder="${te("Как вас зовут")}" value="${esc(r.name)}"></label>
+  <label class="lbl">${te("Город")}</label><div class="chips" style="padding:6px 0 0;flex-wrap:wrap">${["Алматы","Астана","Шымкент","Караганда","Другой"].map(c=>`<button class="chip${r.city===c?" on":""}" data-rcity="${c}">${te(c)}</button>`).join("")}</div>
+  ${r.egov?`<div class="gives" style="margin-top:14px">${I.chk}<span>${te("Личность подтверждена через eGov. Сможете подавать сборы без лишних проверок.")}</span></div>`:""}
+  <button class="btn" style="margin-top:18px${ok?"":";opacity:.5"}" data-reg-done ${ok?"":"disabled"}>${te("Готово")}</button></div></div>`}
+
+function settings(){const u=S.user,s=S.set;
+ return `<div class="scr"><div class="top"><button class="ib" data-page-close aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:20px">${te("Настройки")}</b></span></div>
+ <div class="pad" style="padding-top:6px"><div style="display:flex;align-items:center;gap:14px">${avatar(72)}<span style="flex:1"><b style="font-size:18px">${esc(u.name)}</b><span class="note" style="display:block">+7 ${esc(u.phone||"707 *** ** 67")} · ${te(u.city)}</span>${u.egov?`<span class="pill" style="margin-top:6px">${I.chk} eGov</span>`:""}</span></div>
+ <button class="btn alt" style="margin-top:14px;min-height:48px" data-ph="avatar">${te("Сменить фото профиля")}</button>
+ <label class="lbl" for="set-name">${te("Имя")}</label><label class="inp" style="margin-top:6px"><input id="set-name" value="${esc(u.name)}"></label>
+ <h3 class="sh3">${te("Язык")}</h3>${langSeg()}
+ <h3 class="sh3">${te("Уведомления")}</h3><div class="setbox">${tg("push",s.push,"Отчёты по моим сборам","Когда деньги дошли, с чеком и фото")}${tg("urg",s.urg,"Срочные сборы рядом")}${tg("fri",S.friday,"Напоминание в пятницу")}</div>
+ <h3 class="sh3">${te("Приватность")}</h3><div class="setbox">${tg("anon",s.anon,"Помогать анонимно","Имя не видно в ленте и благодарностях")}</div>
+ <h3 class="sh3">${te("Безопасность")}</h3><div class="setbox">${tg("tfa",s.tfa,"Двухфакторный вход","SMS-код при входе с нового устройства")}${tg("bio",s.bio,"Вход по Face ID / отпечатку")}${tg("paycode",s.paycode,"Подтверждать платежи","Код или биометрия для каждого пожертвования")}</div>
+ <h3 class="sh3">${te("Демо: войти как")}</h3><div class="seg" style="margin-top:0">${[["donor","Донор"],["mod","Модератор"],["fund","Фонд"]].map(x=>`<button class="${S.role===x[0]?"on":""}" data-role="${x[0]}">${te(x[1])}</button>`).join("")}</div>
+ <h3 class="sh3">${te("Устройства")}</h3><div class="setbox"><div class="setrow"><span style="flex:1"><b>iPhone 15 · ${te("Алматы")}</b><span class="note" style="display:block">${te("Это устройство · сейчас")}</span></span></div>
+ <div class="setrow"><span style="flex:1"><b>Chrome, Windows · ${te("Астана")}</b><span class="note" style="display:block">${te("2 дня назад")}</span></span><button class="chip" data-toast="Сеанс завершён">${te("Завершить")}</button></div></div>
+ <div class="safe" style="margin-top:16px">${I.shield}<span>${te("Meiir никогда не звонит с просьбой назвать код из SMS или перевести деньги на карту. Это мошенники.")}</span></div>
+ <button class="btn alt" style="margin-top:16px;color:var(--red)" data-logout>${te("Выйти из аккаунта")}</button></div></div>`}
+
+const docList=()=>S.ap.type==="org"?DOCS.org:(DOCS.person[S.ap.cat]||DOCS.person.other);
+function apply(){const a=S.ap,st=a.st;const bar=`<div class="apbar">${["Кому","Документы","Проверка","Готово"].map((x,i)=>`<span class="${i<=st?"on":""}">${te(x)}</span>`).join("")}</div>`;
+ const head=`<div class="top"><button class="ib" data-${st&&st<3?"ap-back":"page-close"} aria-label="${te("Назад")}">${st&&st<3?I.back:I.x}</button><span class="t"><b style="font-size:20px">${te("Подать сбор")}</b></span></div>${bar}`;
+ if(st===0){const ok=a.title.trim().length>3&&+a.goal>0;return `<div class="scr">${head}<div class="pad">
+  <h3 class="sh3" style="margin-top:0">${te("Кому нужна помощь")}</h3><div class="seg" style="grid-template-columns:1fr 1fr;margin-top:0"><button class="${a.type==="person"?"on":""}" data-aptype="person">${te("Человеку")}</button><button class="${a.type==="org"?"on":""}" data-aptype="org">${te("Организации")}</button></div>
+  ${a.type==="person"?`<h3 class="sh3">${te("Что случилось")}</h3><div class="chips" style="padding:0;flex-wrap:wrap">${CATS.slice(1).map(([k,v])=>`<button class="chip${a.cat===k?" on":""}" data-apcat="${k}">${te(v)}</button>`).join("")}</div>`:`<p class="note">${te("Дома престарелых, приюты, детские дома, фонды. Проверим БИН, устав и приедем на место.")}</p>`}
+  <label class="lbl" for="ap-title">${te("Название сбора")}</label><label class="inp" style="margin-top:6px"><input id="ap-title" placeholder="${te(a.type==="org"?"Например: корм на зиму для приюта":"Например: лечение для Санжара, 7 лет")}" value="${esc(a.title)}"></label>
+  <label class="lbl" for="ap-goal">${te("Сколько нужно, ₸")}</label><label class="inp" style="margin-top:6px"><input id="ap-goal" inputmode="numeric" placeholder="500 000" value="${esc(a.goal)}"></label>
+  <p class="note">${te("Сумма должна совпадать со счётом клиники или сметой. Деньги уйдут им напрямую, не на личную карту.")}</p>
+  <button class="btn" style="margin-top:8px${ok?"":";opacity:.5"}" data-ap-next ${ok?"":"disabled"}>${te("Дальше: документы")}</button></div></div>`}
+ if(st===1){const L=docList();const n=L.filter(d=>a.docs[d]).length;const ok=n===L.length;return `<div class="scr">${head}<div class="pad">
+  <h2 style="font-size:22px">${te("Официальные документы")}</h2><p class="note">${te("Без них сбор не попадёт в ленту. Документы видит только модератор. ИИН, диагноз и адрес донорам не показываем.")}</p>
+  <div class="setbox" style="margin-top:12px">${L.map(d=>`<div class="setrow"><span class="dot${a.docs[d]?"":" wait"}" style="flex:none">${a.docs[d]?I.chk:I.clock}</span><span style="flex:1"><b style="font-weight:600">${te(d)}</b>${a.docs[d]?`<span class="note" style="display:block">${esc(a.docs[d])}</span>`:""}</span><button class="chip" data-doc="${esc(d)}">${a.docs[d]?te("Заменить"):te("Загрузить")}</button></div>`).join("")}</div>
+  <p class="note">${te("Загружено {a} из {b}. Фото или PDF, текст и печати должны читаться.",{a:n,b:L.length})}</p>
+  ${ok?"":`<button class="btn alt" style="min-height:44px;margin-bottom:8px" data-ap-fill>${te("Заполнить пример (демо)")}</button>`}
+  <button class="btn" style="${ok?"":"opacity:.5"}" data-ap-next ${ok?"":"disabled"}>${te("Дальше: проверка")}</button></div></div>`}
+ if(st===2)return `<div class="scr">${head}<div class="pad"><h2 style="font-size:22px">${te("Проверьте заявку")}</h2>
+  <div class="box"><b>${esc(a.title)}</b><div class="note">${a.type==="org"?te("Организация"):te(CATS.find(c=>c[0]===a.cat)[1])} · ${te("цель {sum}",{sum:fm(+a.goal)})}</div><div class="note" style="margin-top:6px">${te("Документов: {n}",{n:docList().length})}</div></div>
+  <div class="box"><h3>${te("Что будет дальше")}</h3>${["Модератор сверит документы с клиникой или госреестром","Позвоним вам и в учреждение","Для организаций: волонтёр Meiir приедет на место","Опубликуем сбор с отметкой «Проверено Meiir»"].map(x=>`<div class="chk"><svg width="20" height="20"><use href="#ok"/></svg><span>${te(x)}</span></div>`).join("")}</div>
+  <label class="chk" style="margin:14px 0;cursor:pointer"><input type="checkbox" id="ap-agree" ${a.agree?"checked":""} style="width:22px;height:22px;accent-color:var(--g2);flex:none"><span>${te("Подтверждаю, что данные достоверны. За ложные сведения аккаунт блокируется, материалы передаются в полицию.")}</span></label>
+  <button class="btn" style="${a.agree?"":"opacity:.5"}" data-ap-send ${a.agree?"":"disabled"}>${te("Отправить на проверку")}</button></div></div>`;
+ return `<div class="scr">${head}<div class="pad" style="text-align:center"><span class="dot" style="width:72px;height:72px;margin:10px auto 0">${ic('<path d="M5 12.5l4 4 10-10"/>',36,3)}</span>
+  <h2 style="margin-top:14px">${te("Заявка на проверке")}</h2><p class="note">${te("Обычно проверка занимает 1–3 дня. Статус и вопросы модератора будут в профиле, в «Моих заявках».")}</p>
+  <div class="box" style="text-align:left">${[["Заявка отправлена","Только что",1],["Проверка документов","До 2 рабочих дней",0],["Звонок модератора","Подтверждение с учреждением",0],["Публикация","С отметкой «Проверено Meiir»",0]].map(s=>`<div class="st"><span class="dot${s[2]?"":" wait"}">${s[2]?I.chk:I.clock}</span><div><h5>${te(s[0])}</h5><p>${te(s[1])}</p></div></div>`).join("")}</div>
+  <button class="btn" style="margin-top:16px" data-goto-my>${te("В мои заявки")}</button></div></div>`}
+
+function appsHTML(){return `<div class="sec"><h3>${te("Мои заявки")}</h3><button data-apply>+ ${te("Подать сбор")}</button></div>
+ <div class="cards">${S.apps.map((x,i)=>`<div class="my"><span class="row"><h4>${te(x.t)}</h4><span class="stc" style="background:${APST[x.st][1]}">${te(APST[x.st][0])}</span></span>
+ ${x.st===2?`<small style="color:var(--red)">${te("Модератор: {msg}",{msg:t(x.need)})}</small><br>`:""}<small>${x.st===4?te("Проверено Meiir · в ленте"):te("Проверяем документы")}</small>
+ ${x.st<4?`<div class="acts"><button data-adv="${i}">${x.st===2?te("Загрузить документ"):te("Следующий шаг (демо)")}</button></div>`:""}</div>`).join("")}</div>`}
+
+function orgs(){return `<div class="safe" style="margin:0 18px 14px">${I.shield}<span>${te("Каждая организация проверена: БИН сверен с госреестром, документы проверены, модератор был на месте.")}</span></div>
+ <div class="cards">${ORGS.map(o=>`<button class="my" data-org="${o.id}"><span class="row"><h4>${te(o.name)}</h4><span class="pill" style="flex:none;padding:5px 9px">${I.chk} ${te("Проверено")}</span></span><small>${te(o.type)} · ${te(o.city)}</small><br><small>${te("Визит модератора: {d}",{d:t(o.visit)})}</small></button>`).join("")}</div>`}
+function orgSheet(id){const o=ORGS.find(x=>x.id===id);
+ return `<div class="sheet" data-close-bg><div class="sh"><div class="grab"></div><span class="pill">${I.chk} ${te("Проверено Meiir")}</span><h3 style="font-size:22px;font-weight:900;margin-top:10px">${te(o.name)}</h3><div class="note">${te(o.type)} · ${te(o.city)}</div>
+ <div class="box">${[["БИН",o.bin],["Документы",o.lic],["Визит модератора",o.visit],["Отчётность",o.rep],["Жалобы","0 подтверждённых"]].map(r=>`<div class="setrow" style="padding:8px 0"><span class="note" style="width:120px;flex:none">${te(r[0])}</span><b style="font-weight:600">${te(r[1])}</b></div>`).join("")}</div>
+ <button class="btn" style="margin-top:16px" data-open="${o.c}">${te("Открыть их сбор")}</button><div style="height:8px"></div><button class="btn alt" data-close>${te("Закрыть")}</button></div></div>`}
+function reportSheet(){const R=["Похоже на мошенничество","Документы выглядят поддельными","Сбор уже закрыт в другом месте","Просят перевести на личную карту","Другое"];
+ return `<div class="sheet" data-close-bg><div class="sh"><div class="grab"></div><h3 style="font-size:22px;font-weight:900">${te("Пожаловаться на сбор")}</h3><p class="note">${te("Модератор проверит в течение 24 часов. До проверки сбор получит пометку, а выплата получателю будет приостановлена.")}</p>
+ <div class="setbox">${R.map((r,i)=>`<label class="setrow" style="cursor:pointer"><input type="radio" name="rep" ${S.rep===i?"checked":""} data-rep="${i}" style="width:20px;height:20px;accent-color:var(--g2)"><span>${te(r)}</span></label>`).join("")}</div>
+ <button class="btn" style="margin-top:16px${S.rep==null?";opacity:.5":""}" data-rep-send ${S.rep==null?"disabled":""}>${te("Отправить жалобу")}</button></div></div>`}
+
+function storyView(){const s=STORIES.find(x=>x.id===S.story.id);const k=S.story.i;const sl=s.sl[k];const c=get(s.c);
+ return `<div class="sv"><div class="bars">${s.sl.map((x,i)=>`<span class="${i<k?"d":i===k?"a":""}"><i></i></span>`).join("")}</div>
+ <div class="hd"><span class="ava" style="background:var(--gold);color:#2d2006">${esc(t(s.name)[0])}</span><b>${te(s.name)}</b><button class="x" data-sx aria-label="${te("Закрыть")}">${I.x}</button></div>
+ <div class="body">${ph("st-"+s.id+"-"+k,"Здесь будет фото или видео от фонда")}<span class="shade"></span><div class="nav"><button data-sp aria-label="${te("Назад")}"></button><button data-sn aria-label="${te("Дальше")}"></button></div><div class="txt"><h3>${te(sl[0])}</h3><p>${te(sl[1])}</p></div></div>
+ <div class="foot"><button class="btn" data-open="${c.id}">${te("Помочь этому сбору")}</button></div></div>`}
+
+function sheetAny(){const s=String(S.sheet);return s==="share"?shareSheet():s==="zakat"?zakatSheet():s.startsWith("frep:")?fundRepSheet(s.slice(5)):s==="friend"?addFriendSheet():s==="report"?reportSheet():s.startsWith("org:")?orgSheet(s.slice(4)):s.startsWith("ach:")?achSheet(s.slice(4)):donate()}
+/* ---- friends, family, help hub (blood, volunteering, things), reminders ---- */
+const BLOOD=[{id:"b1",name:"Научно-производственный центр трансфузиологии",city:"Астана",need:{"O−":2,"O+":1,"A−":2,"A+":0,"B−":1,"B+":0,"AB−":1,"AB+":0}},
+ {id:"b2",name:"Городской центр крови",city:"Алматы",need:{"O−":2,"O+":2,"A−":1,"A+":1,"B−":2,"B+":0,"AB−":1,"AB+":0}},
+ {id:"b3",name:"Областной центр крови",city:"Караганда",need:{"O−":1,"O+":0,"A−":2,"A+":0,"B−":1,"B+":1,"AB−":0,"AB+":0}}];
+const BG=["O−","O+","A−","A+","B−","B+","AB−","AB+"];
+const NEED=[["хватает","#2f6b4f"],["мало","#c9822b"],["срочно нужна","#d9534f"]];
+const SLOTS=["Пн 22 дек, 09:00","Пн 22 дек, 10:30","Вт 23 дек, 09:00","Ср 24 дек, 11:00"];
+const VOL=[{id:"v1",t:"Купить продукты для Раисы апа, 84 года",where:"Алматы · 1,2 км от вас",when:"Сб 20 дек, 11:00",h:2,org:"Волонтёры «Мейірім»"},
+ {id:"v2",t:"Почистить снег у дома ветерана войны",where:"Караганда · 3 км",when:"Вс 21 дек, 10:00",h:3,org:"КГУ «Дом ветеранов»"},
+ {id:"v3",t:"Почитать книги и поговорить с жителями",where:"Караганда · дом ветеранов",when:"Каждую среду, 16:00",h:2,org:"КГУ «Дом ветеранов»"},
+ {id:"v4",t:"Погулять с собаками в приюте",where:"Астана · приют",when:"Сб 20 дек, 12:00",h:2,org:"ОФ «Добрые лапы»"},
+ {id:"v5",t:"Помочь пожилой паре с уборкой перед праздниками",where:"Алматы · 4 км",when:"Пт 26 дек, 15:00",h:3,org:"Волонтёры «Мейірім»"}];
+const THINGS=[{id:"t1",t:"Пункт приёма «Мейірім»",what:"Тёплая одежда, обувь, одеяла",where:"Алматы, ежедневно 10:00–19:00"},
+ {id:"t2",t:"Продуктовый банк",what:"Крупы, масло, консервы, детское питание",where:"Астана, пн–сб 09:00–18:00"},
+ {id:"t3",t:"Приют «Добрые лапы»",what:"Корм, старые пледы, миски",where:"Астана, ежедневно 11:00–17:00"},
+ {id:"t4",t:"Дом ветеранов",what:"Памперсы для взрослых, тонометры, книги с крупным шрифтом",where:"Караганда, по договорённости"}];
+const DATES=[["fri","Жұма: пятничная садака","Каждую пятницу"],["ram","Рамадан","Примерно с 8 февраля 2027"],["oraza","Ораза айт","Примерно 10 марта 2027"],["nauryz","Наурыз","21–23 марта"],["kids","День защиты детей","1 июня"],["donor","Всемирный день донора крови","14 июня"],["qurban","Курбан айт","Примерно 16 мая 2027"],["old","День пожилых людей","1 октября"],["blood","Можно снова сдать кровь","Через 60 дней после сдачи"],["mom","День рождения мамы","Своя дата, добавлено вами"]];
+
+function help(){const h=S.htab;
+ return `<div class="scr"><div class="top"><span class="t"><b style="font-size:26px;font-weight:900">${te("Помощь")}</b><span>${te("Не только деньги: кровь, время и вещи")}</span></span></div>
+ <div class="seg" style="margin:0 18px 16px">${[["blood","Кровь"],["vol","Волонтёрство"],["things","Вещи и еда"]].map(x=>`<button class="${h===x[0]?"on":""}" data-htab="${x[0]}">${te(x[1])}</button>`).join("")}</div>
+ ${h==="blood"?blood():h==="vol"?vol():things()}</div>`}
+function blood(){const my=S.blood;
+ return `<div class="quick"><h3>${te("Ваша группа крови")}</h3><p>${te("Покажем, где ваша кровь нужнее всего")}</p><div class="chips" style="padding:0;flex-wrap:wrap">${BG.map(g=>`<button class="chip${my===g?" on":""}" data-bg="${g}">${g}</button>`).join("")}</div></div>
+ ${S.bloodBook?`<div class="lvup" style="margin:0 18px 16px">${I.cal}<span><b>${te("Вы записаны: {slot}",{slot:t(S.bloodBook.slot)})}</b><span>${te(BLOOD.find(b=>b.id===S.bloodBook.c).name)} · ${te("напомним за день")}</span></span></div>`:""}
+ <div class="sec"><h3>${te("Центры крови")}</h3></div>
+ <div class="cards">${BLOOD.map(b=>`<div class="my"><span class="row"><h4>${te(b.name)}</h4></span><small>${te(b.city)}</small>
+  <div class="bgg">${BG.map(g=>`<span class="${g===my?"me":""}" style="--c:${NEED[b.need[g]][1]}"><b>${g}</b>${te(NEED[b.need[g]][0])}</span>`).join("")}</div>
+  <div class="acts">${SLOTS.slice(0,2).map(s=>`<button data-book="${b.id}|${esc(s)}">${te(s)}</button>`).join("")}</div></div>`).join("")}</div>
+ <div class="box" style="margin:16px 18px 0"><h3>${te("Перед сдачей крови")}</h3>${["Выспитесь и легко позавтракайте, без жирного","За 2 дня не пейте алкоголь","Возьмите удостоверение личности","Сдавать цельную кровь можно раз в 60 дней"].map(x=>`<div class="chk"><svg width="20" height="20"><use href="#ok"/></svg><span>${te(x)}</span></div>`).join("")}</div>`}
+function vol(){return `<div class="stat" style="grid-template-columns:1fr 1fr"><div><b>${S.volHours}</b><span>${te("часов помощи")}</span></div><div><b>${S.volJoined.length}</b><span>${te("записей")}</span></div></div>
+ <div class="safe" style="margin:0 18px 14px">${I.shield}<span>${te("Волонтёры проходят проверку: удостоверение личности и короткое обучение. Первая встреча с пожилым человеком проходит вместе с координатором.")}</span></div>
+ <div class="cards">${VOL.map(v=>{const on=S.volJoined.includes(v.id);return `<div class="my"><span class="row"><h4>${te(v.t)}</h4><span class="pill" style="flex:none;padding:4px 9px">${te("{h} ч",{h:v.h})}</span></span>
+  <small>${te(v.where)} · ${te(v.when)}</small><br><small>${te(v.org)}</small>
+  <div class="acts"><button class="${on?"on":""}" data-vol="${v.id}">${on?I.chk+" "+te("Вы записаны"):te("Записаться")}</button></div></div>`}).join("")}</div>`}
+function things(){return `<div class="safe" style="margin:0 18px 14px">${I.shield}<span>${te("Принимаем только чистые и целые вещи. Пункты приёма проверены Meiir.")}</span></div>
+ <div class="cards">${THINGS.map(x=>`<div class="my"><span class="row"><h4>${te(x.t)}</h4></span><small><b>${te("Нужно:")}</b> ${te(x.what)}</small><br><small>${te(x.where)}</small>
+ <div class="acts"><button data-toast="Курьер приедет завтра с 10:00 до 14:00">${te("Вызвать курьера")}</button><button data-toast="Маршрут откроется в картах">${te("Как добраться")}</button></div></div>`).join("")}</div>`}
+
+function friendsHTML(){return `<div class="sec"><h3>${te("Друзья")}</h3><button data-addfriend>+ ${te("Добавить")}</button></div>
+ <div class="cards">${S.friends.map(f=>`<div class="my" style="display:flex;gap:12px;align-items:center"><span class="ava" style="width:44px;height:44px;background:${f.col}">${esc(t(f.n)[0])}</span><span style="flex:1"><b>${te(f.n)}</b> <span class="note">· ${te(f.lv)}</span><br><small>${te(f.last)}</small></span><button class="chip" data-toast="Вы сказали «Рахмет»" aria-label="${te("Рахмет")}">${I.heart}</button><button class="chip" data-chatfr="${esc(f.n)}" aria-label="${te("Написать")}">${I.chat.replace(/22/g,"18")}</button></div>`).join("")}</div>`}
+function addFriendSheet(){return `<div class="sheet" data-close-bg><div class="sh"><div class="grab"></div><h3 style="font-size:22px;font-weight:900">${te("Добавить друга")}</h3><p class="note">${te("Найдём друга по номеру телефона. Он получит приглашение и сам решит, принять ли его.")}</p>
+ <label class="inp"><span style="font-weight:700">+7</span><input id="fr-phone" inputmode="tel" placeholder="701 555 12 34" value="${esc(S.frPhone||"")}"></label>
+ <button class="btn" style="margin-top:14px" data-fradd>${te("Отправить приглашение")}</button><div style="height:8px"></div><button class="btn alt" data-fradd="contacts">${te("Найти в контактах")}</button></div></div>`}
+function family(){const f=S.family;const p=Math.min(100,Math.round(f.pot/f.goal*100));
+ return `<div class="scr"><div class="top"><button class="ib" data-page-close aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:20px">${te("Семья")}</b><span>${te("Участников: {n}",{n:f.m.length})}</span></span><button class="ib" data-chat="fam" aria-label="${te("Чат семьи")}">${I.chat}${chatOf("fam").un?`<em>${chatOf("fam").un}</em>`:""}</button></div>
+ <div class="tree" style="grid-template-columns:1fr;width:auto"><span><h3>${te("Общая копилка семьи")}</h3><p>${te("Цель: {goal} до Рамадана",{goal:fm(f.goal)})}</p><span class="meter" style="display:block"><i style="width:${p}%"></i></span><small>${te("{sum} вместе",{sum:fm(f.pot)})} · ${p}%</small></span></div>
+ <button class="soon" data-chat="fam">${I.chat.replace(/22/g,"26")}<span style="flex:1"><b>${te("Чат семьи")}</b><br><span class="note">${esc(lastTxt(chatOf("fam")))}</span></span>${chatOf("fam").un?`<span class="un">${chatOf("fam").un}</span>`:""}</button>
+ <div class="sec"><h3>${te("Участники")}</h3><button data-invite>+ ${te("Пригласить")}</button></div>
+ <div class="cards">${f.m.map(m=>`<div class="my" style="display:flex;gap:12px;align-items:center"><span class="ava" style="width:44px;height:44px;background:${m[1]}">${esc(t(m[0])[0])}</span><span style="flex:1"><b>${te(m[0])}</b><br><small>${te("Внесено: {sum}",{sum:fm(m[2])})}</small></span>${m[3]?`<span class="pill">${te(m[3])}</span>`:""}</div>`).join("")}</div>
+ <div class="quick" style="margin-top:16px"><h3>${te("Пожертвовать от всей семьи")}</h3><p>${te("Деньги из копилки уйдут в выбранный сбор, а в ленте будет «Семья {name}».",{name:S.user.name})}</p><button class="btn" data-famgive>${te("Выбрать сбор")}</button></div></div>`}
+function remind(){return `<div class="scr"><div class="top"><button class="ib" data-page-close aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:20px">${te("Важные даты")}</b><span>${te("Напомним заранее, чтобы вы успели помочь")}</span></span></div>
+ <div class="pad" style="padding-top:4px"><div class="setbox">${DATES.map(d=>`<div class="setrow"><span style="flex:1"><b>${te(d[1])}</b><span class="note" style="display:block">${te(d[2])}</span></span><button class="sw${S.rem[d[0]]?" on":""}" data-rem="${d[0]}" aria-label="${te(d[1])}"></button></div>`).join("")}</div>
+ <p class="note">${te("Даты Рамадана и айтов примерные и уточняются по официальному календарю ДУМК.")}</p>
+ <button class="btn alt" data-toast="В полной версии можно будет добавить свою дату">+ ${te("Добавить свою дату")}</button></div></div>`}
+
+/* ---- zakat, companies, moderator & foundation cabinets ---- */
+const ZF=[["cash","Наличные и деньги на картах"],["dep","Депозиты и сбережения"],["gold","Золото, серебро и украшения (в тенге)"],["inv","Товары для бизнеса и инвестиции"],["owed","Долги, которые вам точно вернут"],["debt","Ваши долги к оплате сейчас"]];
+const ZOK=["aru","sem","det","san"];
+const COMP=[{id:"k1",name:"ТОО «Дала Тех»",x:1,fund:2000000,used:1240000,staff:340,until:"до 31 декабря",code:"DALA"},
+ {id:"k2",name:"АО «Самал Энерджи»",x:1,fund:5000000,used:3100000,staff:1200,until:"весь год",code:"SAMAL"},
+ {id:"k3",name:"Сеть кофеен «Тұмар»",x:1,fund:600000,used:150000,staff:85,until:"до Наурыза",code:"TUMAR"}];
+const DEPTS=[["Разработка",412000],["Продажи",318000],["Поддержка",205000],["Финансы",121000]];
+const comp=()=>COMP.find(c=>c.id===S.company);
+const zsum=()=>{const z=S.zk;return Math.max(0,(+z.cash||0)+(+z.dep||0)+(+z.gold||0)+(+z.inv||0)+(+z.owed||0)-(+z.debt||0))};
+const nisab=()=>85*(+S.zk.gp||0);
+
+function zakat(){const tot=zsum(),ns=nisab(),due=tot>=ns&&ns>0,zk=Math.round(tot*.025);
+ return `<div class="scr"><div class="top"><button class="ib" data-page-close aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:20px">${te("Калькулятор зекета")}</b><span>${te("2,5% от сбережений выше нисаба")}</span></span></div>
+ <div class="pad" style="padding-top:4px">
+ <div class="tree" style="grid-template-columns:1fr;width:auto;margin:0 0 16px"><span><p style="margin:0">${te("Ваш зекет")}</p><h3 style="font-size:34px;margin:4px 0">${due?fm(zk):"0 ₸"}</h3><small>${due?te("Сбережения {sum} выше нисаба {n}",{sum:fm(tot),n:fm(ns)}):te("Сбережения ниже нисаба {n}: зекет не обязателен",{n:fm(ns)})}</small></span></div>
+ ${ZF.map(f=>`<label class="lbl" for="zk-${f[0]}">${te(f[1])}</label><label class="inp" style="margin-top:6px"><input id="zk-${f[0]}" inputmode="numeric" placeholder="0" value="${esc(S.zk[f[0]]||"")}"><span class="note">₸</span></label>`).join("")}
+ <h3 class="sh3">${te("Нисаб")}</h3>
+ <label class="lbl" for="zk-gp" style="margin-top:0">${te("Цена 1 грамма золота")}</label><label class="inp" style="margin-top:6px"><input id="zk-gp" inputmode="numeric" value="${esc(S.zk.gp)}"><span class="note">₸</span></label>
+ <p class="note">${te("Нисаб = 85 г золота = {n}. По умолчанию цена Нацбанка на 17 ноября 2026, обновите на сегодня.",{n:fm(ns)})}</p>
+ ${due?`<button class="btn" style="margin-top:8px" data-zgo>${te("Распределить {sum} по сборам",{sum:fm(zk)})}</button>`:""}
+ <div class="safe" style="margin-top:16px">${I.shield}<span>${te("Зекет обязателен, если сбережения были выше нисаба целый лунный год. Сборы с отметкой «Подходит для зекета» проверены: получатели малоимущие или в долгах за лечение. Спорные вопросы уточняйте у имама.")}</span></div></div></div>`}
+function zakatSheet(){const zk=Math.round(zsum()*.025);const L=C.filter(c=>ZOK.includes(c.id)&&pct(c)<100);const pick=S.zpick.filter(id=>L.some(c=>c.id===id));const each=pick.length?Math.floor(zk/pick.length):0;
+ return `<div class="sheet" data-close-bg><div class="sh"><div class="grab"></div><h3 style="font-size:22px;font-weight:900">${te("Куда направить зекет")}</h3><p class="note">${te("Только сборы, которые подходят для зекета. Сумма делится поровну.")}</p>
+ <div class="setbox">${L.map(c=>`<label class="setrow" style="cursor:pointer"><input type="checkbox" data-zp="${c.id}" ${pick.includes(c.id)?"checked":""} style="width:22px;height:22px;accent-color:var(--g2);flex:none"><span style="flex:1">${te(c.title)}<span class="note" style="display:block">${te("осталось {sum}",{sum:fm(c.goal-raised(c))})}</span></span><b>${pick.includes(c.id)?fm(each):""}</b></label>`).join("")}</div>
+ <button class="btn" style="margin-top:16px${pick.length?"":";opacity:.5"}" data-zpay ${pick.length?"":"disabled"}>${te("Отдать зекет {sum}",{sum:fm(each*pick.length)})}</button></div></div>`}
+
+function companies(){const my=comp();
+ return `<div class="scr"><div class="top"><button class="ib" data-page-close aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:20px">${te("Компании")}</b><span>${te("Работодатель добавляет к вашим пожертвованиям")}</span></span></div>
+ ${my?`<div class="tree" style="grid-template-columns:1fr;width:auto"><span><p style="margin:0">${te("Ваша компания")}</p><h3>${te(my.name)}</h3><p>${te("Каждый ваш тенге компания умножает на {x}",{x:my.x+1})} · ${te(my.until)}</p><span class="meter" style="display:block"><i style="width:${Math.round(my.used/my.fund*100)}%"></i></span><small>${te("Фонд компании: использовано {a} из {b}",{a:fm(my.used),b:fm(my.fund)})}</small></span></div>
+ <div class="sec"><h3>${te("Рейтинг отделов")}</h3></div><div class="cards" style="margin-bottom:16px">${DEPTS.map((d,i)=>`<div class="my" style="display:flex;gap:12px;align-items:center"><b style="width:22px;font-size:18px;color:var(--g2)">${i+1}</b><span style="flex:1"><b>${te(d[0])}</b><span class="bar" style="margin-top:6px"><i style="--w:${Math.round(d[1]/DEPTS[0][1]*100)}%"></i></span></span><b>${fm(d[1])}</b></div>`).join("")}</div>`
+ :`<div class="quick"><h3>${te("Подключить компанию")}</h3><p>${te("Введите код от HR. Демо-коды: DALA, SAMAL, TUMAR")}</p><label class="inp" style="margin-top:0"><input id="cc" placeholder="DALA" value="${esc(S.cc||"")}" style="text-transform:uppercase"></label><button class="btn" style="margin-top:10px" data-cjoin>${te("Подключить")}</button></div>`}
+ <div class="sec"><h3>${te("Компании с программой удвоения")}</h3></div>
+ <div class="cards">${COMP.map(c=>`<div class="my"><span class="row"><h4>${te(c.name)}</h4><span class="pill" style="flex:none;padding:4px 9px">×${c.x+1}</span></span><small>${te("Сотрудников: {n}",{n:N(c.staff)})} · ${te(c.until)}</small><span class="bar" style="margin-top:8px"><i style="--w:${Math.round(c.used/c.fund*100)}%"></i></span><small>${te("Фонд компании: использовано {a} из {b}",{a:fm(c.used),b:fm(c.fund)})}</small></div>`).join("")}</div>
+ <div class="quick" style="margin-top:16px"><h3>${te("Для бизнеса")}</h3><p>${te("Компания пополняет фонд, задаёт правила удвоения, получает отчёт для ESG и благодарность в приложении.")}</p><button class="btn alt" data-toast="Заявка для компаний откроется в полной версии">${te("Подключить свою компанию")}</button></div>
+ <p class="note" style="padding:12px 18px 0">${te("Компании вымышлены")}</p></div>`}
+
+/* moderator */
+const RISK=[["низкий","#2f6b4f"],["средний","#c9822b"],["высокий","#d9534f"]];
+const Q0=[{id:"q1",t:"Лечение для Санжара, 7 лет",who:"Бауыржан Т., отец",cat:"med",goal:2900000,risk:0,auto:[["ИИН совпадает с удостоверением",1],["Клиника есть в реестре МЗ",1],["Счёт совпадает с суммой",1]],docs:["Медицинское заключение с печатью","Счёт клиники на лечение","Свидетельство о рождении или опекунство"],st:"new"},
+ {id:"q2",t:"Ремонт крыши дома престарелых «Ак ниет»",who:"Директор учреждения",cat:"old",goal:3400000,risk:1,auto:[["БИН найден в госреестре",1],["Смета выше рыночной на 18%",0],["Учреждение работает с 2009 года",1]],docs:["Справка о регистрации (БИН)","Смета расходов","Устав или положение"],st:"new"},
+ {id:"q3",t:"Срочно на операцию, переводите на карту",who:"Новый аккаунт, 2 дня",cat:"med",goal:8000000,risk:2,auto:[["Печать на заключении похожа на отредактированную",0],["Клиника не подтвердила пациента",0],["Номер телефона уже был в отклонённой заявке",0]],docs:["Медицинское заключение с печатью"],st:"new"}];
+const RJ=["Документ нечитаемый","Клиника не подтвердила","Сумма не совпадает со счётом","Подозрение на мошенничество"];
+function modView(){const q=S.queue;const nw=q.filter(x=>x.st==="new").length;
+ if(S.qid)return modItem();
+ return `<div class="scr"><div class="top"><img src="logo.jpg" alt=""><span class="t"><b>${te("Кабинет модератора")}</b><span>${te("Демо-режим")}</span></span><button class="chip" data-role="donor">${te("Выйти")}</button></div>
+ <div class="stat"><div><b>${nw}</b><span>${te("в очереди")}</span></div><div><b>${q.filter(x=>x.st==="ok").length+12}</b><span>${te("одобрено сегодня")}</span></div><div><b>${S.reportsQ.length}</b><span>${te("жалоб")}</span></div></div>
+ <div class="sec"><h3>${te("Заявки на проверку")}</h3></div>
+ <div class="cards">${q.map(x=>`<button class="my" data-q="${x.id}"><span class="row"><h4>${te(x.t)}</h4><span class="stc" style="background:${x.st==="new"?RISK[x.risk][1]:x.st==="ok"?"#2f6b4f":x.st==="need"?"#c9822b":"#68786e"}">${x.st==="new"?te("риск: {r}",{r:t(RISK[x.risk][0])}):te(x.st==="ok"?"Одобрено":x.st==="need"?"Запрошен документ":"Отклонено")}</span></span><small>${te(x.who)} · ${fm(x.goal)} · ${te("документов: {n}",{n:x.docs.length})}</small></button>`).join("")}</div>
+ <div class="sec" style="margin-top:14px"><h3>${te("Жалобы от доноров")}</h3></div>
+ <div class="cards">${S.reportsQ.map((r,i)=>`<div class="my"><span class="row"><h4>${te(get(r.c).title)}</h4></span><small>${te(r.why)} · ${te("жалоб: {n}",{n:r.n})}</small><div class="acts"><button data-rq="${i}|freeze">${te("Заморозить выплаты")}</button><button data-rq="${i}|ok">${te("Жалоба не подтвердилась")}</button></div></div>`).join("")||`<p class="note" style="padding:0 18px">${te("Жалоб нет")}</p>`}</div>
+ <p class="note" style="padding:14px 18px 0">${te("Так модератор видит заявки. Модераторы работают в веб-кабинете, здесь показана его мобильная версия.")}</p></div>`}
+function modItem(){const x=S.queue.find(q=>q.id===S.qid);
+ return `<div class="scr"><div class="top"><button class="ib" data-qback aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:18px">${te(x.t)}</b><span>${te(x.who)} · ${fm(x.goal)}</span></span></div>
+ <div class="pad" style="padding-top:4px"><span class="stc" style="background:${RISK[x.risk][1]}">${te("риск: {r}",{r:t(RISK[x.risk][0])})}</span>
+ <div class="box"><h3>${te("Автопроверки")}</h3>${x.auto.map(a=>`<div class="chk">${a[1]?`<svg width="20" height="20"><use href="#ok"/></svg>`:`<span class="dot" style="width:20px;height:20px;background:var(--red);flex:none">!</span>`}<span>${te(a[0])}</span></div>`).join("")}</div>
+ <div class="box"><h3>${te("Документы")}</h3><div class="ba" style="grid-template-columns:1fr 1fr">${x.docs.map((d,i)=>`<div>${te(d)}${ph("qd-"+x.id+i,"Скан документа")}</div>`).join("")}</div></div>
+ <div class="box"><h3>${te("Ручная проверка")}</h3>${[["call","Позвонил в клинику или учреждение"],["id","Личность заявителя подтверждена"],["sum","Сумма совпадает со счётом"]].map(m=>`<label class="chk" style="cursor:pointer"><input type="checkbox" data-mc="${m[0]}" ${S.mc[m[0]]?"checked":""} style="width:20px;height:20px;accent-color:var(--g2);flex:none"><span>${te(m[1])}</span></label>`).join("")}</div>
+ <h3 class="sh3">${te("Причина, если отклонить или запросить документ")}</h3><div class="chips" style="padding:0;flex-wrap:wrap">${RJ.map(r=>`<button class="chip${S.rj===r?" on":""}" data-rj="${esc(r)}">${te(r)}</button>`).join("")}</div>
+ <div style="display:grid;gap:8px;margin-top:16px"><button class="btn" data-qact="ok" ${Object.values(S.mc).filter(Boolean).length<3?"disabled style='opacity:.5'":""}>${te("Одобрить и опубликовать")}</button>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn alt" data-qact="need" ${S.rj?"":"disabled style='opacity:.5'"}>${te("Запросить документ")}</button><button class="btn alt" style="color:var(--red)" data-qact="no" ${S.rj?"":"disabled style='opacity:.5'"}>${te("Отклонить")}</button></div></div>
+ <p class="note">${te("Одобрить можно только после трёх ручных проверок.")}</p></div></div>`}
+
+/* foundation */
+function fundView(){const mine=C.filter(c=>c.fund==="Фонд «Жүрек»"||c.id==="sem");const tot=mine.reduce((s,c)=>s+raised(c),0);
+ return `<div class="scr"><div class="top"><img src="logo.jpg" alt=""><span class="t"><b>${te("Кабинет фонда «Жүрек»")}</b><span>${te("Демо-режим")}</span></span><button class="chip" data-role="donor">${te("Выйти")}</button></div>
+ <div class="stat"><div><b>${fm(tot)}</b><span>${te("собрано всего")}</span></div><div><b>${fm(2900000)}</b><span>${te("выплачено клиникам")}</span></div><div><b>${S.fundReq}</b><span>${te("ждут отчёта")}</span></div></div>
+ <div class="safe" style="margin:0 18px 14px">${I.shield}<span>${te("Деньги не приходят фонду на счёт свободно: Meiir платит клинике или поставщику по проверенному счёту. Фонд отвечает за отчёты.")}</span></div>
+ <div class="sec"><h3>${te("Наши сборы")}</h3></div>
+ <div class="cards">${mine.map(c=>{const p=pct(c);return `<div class="my"><span class="row"><h4>${te(c.title)}</h4><b>${p}%</b></span><span class="bar" style="margin:8px 0"><i style="--w:${p}%"></i></span><small>${fm(raised(c))} · ${p>=100?te("выплата клинике проведена"):te("выплата после сбора всей суммы")}</small>
+ <div class="acts"><button data-frep="${c.id}">${I.cam} ${te("Загрузить отчёт")}</button><button data-open="${c.id}" data-role="donor">${te("Как видят доноры")}</button></div></div>`}).join("")}</div></div>`}
+function fundRepSheet(id){const c=get(id);const ok=S.fr.trim().length>5;
+ return `<div class="sheet" data-close-bg><div class="sh"><div class="grab"></div><h3 style="font-size:22px;font-weight:900">${te("Отчёт для доноров")}</h3><div class="note">${te(c.title)}</div>
+ <h3 class="sh3">${te("Этап")}</h3><div class="chips" style="padding:0;flex-wrap:wrap">${["Оплачено клинике","Операция прошла успешно","Реабилитация","Итог"].map(s=>`<button class="chip${S.fst===s?" on":""}" data-fst="${s}">${te(s)}</button>`).join("")}</div>
+ <h3 class="sh3">${te("Фото до и после")}</h3><div class="ba"><div>${te("До")}${ph("b-"+id,"Фото до")}</div><div>${te("После")}${ph("a-"+id,"Фото после")}</div></div>
+ <label class="lbl" for="fr">${te("Что произошло")}</label><label class="inp" style="margin-top:6px"><input id="fr" placeholder="${te("Например: операция прошла, Аружан дома")}" value="${esc(S.fr)}"></label>
+ <p class="note">${te("Отчёт увидят все, кто помог этому сбору. Чек или выписку модератор проверит до публикации.")}</p>
+ <button class="btn" style="${ok?"":"opacity:.5"}" data-fpub="${id}" ${ok?"":"disabled"}>${te("Опубликовать отчёт")}</button></div></div>`}
+
+const CH0=[
+ {id:"fam",k:"fam",n:"Семья",col:"#2f6b4f",un:2,m:[
+  {f:"Мама",x:"Балалар, до Рамадана соберём 100 000 в копилку?",tm:"09:12"},
+  {f:"Ерлан",x:"Я за! Уже внёс 5 000",tm:"09:20"},
+  {s:1,x:"Айдана внесла 6 000 ₸ в копилку семьи",tm:"09:31"},
+  {f:"Айдана",k:"card",c:"sem",x:"Может, отдадим из копилки на уголь семье из Семея? Им срочно",tm:"09:33"}]},
+ {id:"aru",k:"fund",c:"aru",n:"Фонд «Жүрек»",col:"#b5513f",un:1,m:[
+  {s:1,x:"Вы помогли этому сбору, поэтому можете писать фонду. Ваш номер телефона скрыт.",tm:"3 дек"},
+  {f:"Алия, куратор фонда",x:"Рахмет за помощь! Операцию назначили на 26 декабря. После неё пришлём выписку и фото сюда и в отчёт.",tm:"3 дек"},
+  {f:"Мама Аружан · через фонд",k:"voice",x:"0:24",tm:"Вчера"},
+  {f:"Мама Аружан · через фонд",x:"Спасибо каждому, кто помог. Аружан уже ждёт, когда сможет бегать во дворе.",tm:"Вчера"}]},
+ {id:"sem",k:"fund",c:"sem",n:"Волонтёры «Мейірім»",col:"#c9822b",un:0,m:[
+  {s:1,x:"Вы помогли этому сбору, поэтому можете писать фонду. Ваш номер телефона скрыт.",tm:"12 дек"},
+  {f:"Бекзат, координатор",k:"photo",x:"Привезли первые 2 тонны угля",tm:"14 дек"},
+  {f:"Бекзат, координатор",x:"Осталось собрать ещё на 1,5 тонны. Чеки будут в отчёте.",tm:"14 дек"},
+  {f:"me",x:"Рахмет за фото! Удачи вам",tm:"14 дек"}]},
+ {id:"Нурлан",k:"fr",n:"Нурлан",col:"#c9822b",un:0,m:[
+  {f:"Нурлан",k:"card",c:"pet",x:"Помог приюту, присоединяйся",tm:"Вчера"},
+  {f:"me",x:"Давай, в пятницу тоже отправлю",tm:"Вчера"}]},
+ {id:"Дана",k:"fr",n:"Дана",col:"#8a5a9e",un:1,m:[
+  {f:"Дана",x:"Сдала кровь сегодня, совсем не страшно. Пойдём вместе в следующий раз?",tm:"3 дня назад"}]},
+ {id:"spam",k:"spam",n:"Неизвестный аккаунт",col:"#68786e",un:1,m:[
+  {s:2,x:"Meiir скрыл сообщение: незнакомый аккаунт просит перевести деньги на личную карту «для Аружан». Настоящие фонды так не делают.",tm:"10:05"}]}];
+const REPLY={fund:"Рахмет за сообщение! Куратор ответит в течение дня.",fr:"Рахмет! Договорились",fam:"Молодец, балам!"};
+const QR=["Рахмет!","Как здоровье?","Когда будет отчёт?"];
+const FRAUD=/(\d[ -]?){12,}|карт|kaspi|каспи|перевед|перевод|card/i;
+const chatOf=id=>S.chats.find(c=>c.id===id);
+const nowT=()=>new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+const unread=()=>S.chats.reduce((s,c)=>s+c.un,0);
+const badge=()=>{const u=unread();return u?`<em>${u}</em>`:""};
+function ensureFundChat(id){if(chatOf(id))return;const c=get(id);S.chats.splice(1,0,{id,k:"fund",c:id,n:c.fund,col:COL[C.indexOf(c)%COL.length],un:1,m:[
+ {s:1,x:"Вы помогли этому сбору, поэтому можете писать фонду. Ваш номер телефона скрыт.",tm:nowT()},{f:"Куратор фонда",x:"Рахмет! Сюда придёт отчёт о том, куда ушли ваши деньги. Можно задать любой вопрос.",tm:nowT()}]})}
+function ensureFrChat(n){if(chatOf(n))return;const f=S.friends.find(x=>x.n===n);S.chats.push({id:n,k:"fr",n,col:f?f.col:"#2f6b4f",un:0,m:[]})}
+const chName=c=>c.k==="fam"?t("Семья"):t(c.n);
+const chSub=c=>c.k==="fund"?t(get(c.c).title):c.k==="fam"?S.family.m.map(m=>t(m[0])).join(", "):c.k==="spam"?t("Не проверен Meiir"):t("Друг");
+function lastTxt(c){const m=c.m[c.m.length-1];if(!m)return t("Напишите первым");const who=m.f==="me"?t("Вы")+": ":"";
+ return who+(m.k==="voice"?t("Голосовое сообщение"):m.k==="photo"?t("Фото")+" · "+t(m.x):m.k==="card"?t("Сбор: {title}",{title:t(get(m.c).title)}):m.u?m.x:t(m.x))}
+function chatAva(c,sz=48){return `<span class="ava" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz/2.6)}px;background:${c.col}">${c.k==="fam"?I.users.replace(/26/g,String(Math.round(sz/2))):c.k==="spam"?"?":esc((chName(c).replace(/[^\p{L}]/gu,"")||"?")[0])}</span>`}
+function chats(){const L=S.chats.filter(c=>S.ctab==="all"||(S.ctab==="fund"?c.k==="fund":c.k==="fam"||c.k==="fr"));
+ return `<div class="scr"><div class="top"><button class="ib" data-page-close aria-label="${te("Назад")}">${I.back}</button><span class="t"><b style="font-size:20px">${te("Чаты")}</b><span>${te("Фонды, семья и друзья")}</span></span></div>
+ <div class="chips">${[["all","Все"],["fund","Фонды"],["near","Семья и друзья"]].map(x=>`<button class="chip${S.ctab===x[0]?" on":""}" data-ctab="${x[0]}">${te(x[1])}</button>`).join("")}</div>
+ <div class="cards">${L.map(c=>`<button class="my chrow" data-chat="${esc(c.id)}">${chatAva(c)}<span class="tx"><b>${esc(chName(c))}</b>${c.k==="fund"?` <svg width="16" height="16" style="vertical-align:-2px"><use href="#ok"/></svg>`:""}<small>${esc(lastTxt(c))}</small></span><span class="rt">${esc(t((c.m[c.m.length-1]||{}).tm||""))}${c.un?`<span class="un">${c.un}</span>`:""}</span></button>`).join("")}</div>
+ <div class="safe" style="margin:16px 18px 0">${I.shield}<span>${te("Фонды могут писать только тем, кто помог их сбору. Номер телефона скрыт. Meiir никогда не просит перевести деньги на карту в чате.")}</span></div></div>`}
+function msgHTML(m,c,i){if(m.s===1)return `<div class="sysm">${te(m.x)}</div>`;
+ if(m.s===2)return `<div class="warnm">${I.shield}<span>${te(m.x)}</span></div>`;
+ const me=m.f==="me";const body=m.k==="voice"?`<button class="voice" data-toast="Голосовое откроется в полной версии"><span class="pl">${I.play}</span><span class="bars">${[6,12,18,10,16,22,14,8,18,12,20,9,15,7].map(h=>`<i style="height:${h}px"></i>`).join("")}</span><span>${esc(m.x)}</span></button>`
+  :m.k==="photo"?`${ph("ch-"+c.id+"-"+i,"Фото от фонда")}${te(m.x)}`
+  :m.k==="card"?`${m.x?(m.u?esc(m.x):te(m.x)):""}<button class="mcard" data-open="${m.c}"><b>${te(get(m.c).title)}</b><span class="note">${te(get(m.c).fund)} · ${pct(get(m.c))}%</span><span class="bar"><i style="--w:${pct(get(m.c))}%"></i></span></button>`
+  :m.u?esc(m.x):te(m.x);
+ return `<div class="bub${me?" mine":""}">${!me&&(c.k==="fam"||c.k==="fund")?`<span class="who">${te(m.f)}</span>`:""}${body}<small>${esc(t(m.tm))}</small></div>`}
+function chatView(){const c=chatOf(S.chat);const anon=c.k==="fund"&&S.my.filter(m=>m.c===c.c).every(m=>m.anon);
+ const act=c.k==="fund"?`<button class="ib" data-open="${c.c}" aria-label="${te("Открыть сбор")}">${I.rep}</button>`:c.k==="fam"?`<button class="ib" data-page="family" aria-label="${te("Семья")}">${I.users.replace(/26/g,"22")}</button>`:"";
+ let body=c.m.map((m,i)=>msgHTML(m,c,i)).join("");
+ if(c.k==="spam"&&S.spamShow)body+=`<div class="bub" style="border-color:var(--red)">${te("Здравствуйте, я родственница Аружан. Переведите лучше напрямую на карту 4400 43** **** 1234, так быстрее, чем через приложение.")}<small>10:05</small></div>`;
+ if(S.typing===c.id)body+=`<div class="sysm">${te("{name} печатает…",{name:c.k==="fam"?t("Мама"):c.k==="fund"?t("Куратор фонда"):chName(c)})}</div>`;
+ const bottom=c.k==="spam"?`<div class="composer" style="display:grid;gap:8px">${S.spamShow?"":`<button class="btn alt" data-spamshow>${te("Показать скрытое сообщение")}</button>`}<button class="btn" data-block>${te("Заблокировать и пожаловаться")}</button></div>`
+  :`${c.k==="fund"?`<div class="qrs">${QR.map(q=>`<button class="chip" data-qr="${esc(q)}">${te(q)}</button>`).join("")}</div>`:""}<div class="composer">${c.k!=="fund"?`<button class="ib" data-attach aria-label="${te("Поделиться сбором")}">${I.clip}</button>`:""}<input id="msg" autocomplete="off" placeholder="${te("Сообщение")}" value="${esc(S.msg)}"><button class="send" data-send aria-label="${te("Отправить")}">${I.send}</button></div>`;
+ return `<div class="top chtop"><button class="ib" data-chat-back aria-label="${te("Назад")}">${I.back}</button>${chatAva(c,40)}<span class="t" style="min-width:0"><b>${esc(chName(c))}${c.k==="fund"?` <svg width="15" height="15" style="vertical-align:-2px"><use href="#ok"/></svg>`:""}</b><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(chSub(c))}</span></span>${act}</div>
+ <div class="scr" style="padding-bottom:0"><div class="msgs">${c.k==="fund"?`<div class="safe" style="font-size:13px;padding:11px 12px">${I.shield}<span>${te("Фонд проверен Meiir. Сообщения семье передаёт куратор фонда. Если в чате просят перевод на карту, нажмите «Пожаловаться».")}${anon?" "+te("Фонд видит вас как «Аноним»."):""}</span></div>`:""}${body}
+ ${c.k==="fund"?`<button class="link" data-report style="align-self:center;margin-top:4px">${te("Пожаловаться")}</button>`:""}</div></div>${bottom}`}
+function shareSheet(){const L=C.filter(c=>pct(c)<100);return `<div class="sheet" data-close-bg><div class="sh"><div class="grab"></div><h3 style="font-size:22px;font-weight:900">${te("Поделиться сбором")}</h3><p class="note">${te("Карточка сбора появится в чате. Помочь можно будет в один тап.")}</p>
+ <div class="cards" style="padding:0;margin-top:10px">${L.map(c=>`<button class="my" data-sharec="${c.id}"><b>${te(c.title)}</b><br><small>${te(c.fund)} · ${pct(c)}%</small></button>`).join("")}</div></div></div>`}
+function sendMsg(x,card){const c=chatOf(S.chat);x=String(x||"").trim();if(!x&&!card)return;
+ c.m.push(card?{f:"me",k:"card",c:card,x:"",tm:nowT()}:{f:"me",x,u:1,tm:nowT()});S.msg="";
+ if(!card&&c.k!=="fam"&&FRAUD.test(x))c.m.push({s:2,x:"Не отправляйте номера карт и не договаривайтесь о переводах вне Meiir. Пожертвования идут только через приложение, так деньги защищены.",tm:nowT()});
+ S.typing=c.id;set({sheet:null},1);const id=c.id;
+ setTimeout(()=>{const ch=chatOf(id);if(!ch)return;S.typing=null;ch.m.push({f:ch.k==="fam"?"Мама":ch.k==="fund"?"Куратор фонда":ch.n,x:REPLY[ch.k],tm:nowT()});if(!(S.page==="chat"&&S.chat===id))ch.un++;if(S.user&&!S.sheet)set({},1)},1600)}
+
+function render(){
+ document.documentElement.lang=S.set.lang;
+ if(!S.user){app.innerHTML=reg();return}
+ if(S.role==="mod"){app.innerHTML=modView()+(S.sheet?sheetAny():"");return}
+ if(S.role==="fund"){app.innerHTML=fundView()+(S.sheet?sheetAny():"");return}
+ if(S.page){app.innerHTML=(S.page==="settings"?settings():S.page==="ach"?achPage():S.page==="family"?family():S.page==="remind"?remind():S.page==="zakat"?zakat():S.page==="comp"?companies():S.page==="chats"?chats():S.page==="chat"?chatView():apply())+(S.sheet?sheetAny():"");return}
+ const v=S.id?detail():S.tab==="find"?find():S.tab==="help"?help():S.tab==="rep"?reports():S.tab==="me"?me():home();
+ app.innerHTML=v+(S.sheet?sheetAny():"")+`<nav class="tabs">${[["home","Главная",I.home],["find","Сборы",I.find],["help","Помощь",I.heart.replace(/18/g,"24")],["rep","Отчёты",I.rep],["me","Профиль",I.me]].map(x=>`<button class="${!S.id&&S.tab===x[0]?"on":""}" data-tab="${x[0]}">${x[2]}${te(x[1])}</button>`).join("")}</nav>`+(S.story?storyView():"");
+ clearTimeout(stT);if(S.story&&!matchMedia("(prefers-reduced-motion: reduce)").matches)stT=setTimeout(nextSlide,5000);
+}
+let stT;
+function nextSlide(){const s=STORIES.find(x=>x.id===S.story.id);if(S.story.i<s.sl.length-1)set({story:{id:s.id,i:S.story.i+1}},1);else{const j=STORIES.indexOf(s)+1;if(STORIES[j]){S.seen.includes(STORIES[j].id)||S.seen.push(STORIES[j].id);set({story:{id:STORIES[j].id,i:0}},1)}else set({story:null},1)}}
+function set(p,keep){Object.assign(S,p);const s=app.querySelector(".scr"),y=s?s.scrollTop:0;render();const n=app.querySelector(".scr");if(n)n.scrollTop=S.page==="chat"?n.scrollHeight:keep?y:0}
+function toast(x){const e=document.createElement("div");e.className="toast";e.textContent=x;app.appendChild(e);setTimeout(()=>e.remove(),2400)}
+function leaves(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="leaves";
+ w.innerHTML=Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s;transform:scale(${.6+Math.random()*.8})"></i>`).join("");app.appendChild(w);setTimeout(()=>w.remove(),4800)}
+function give(id,a,m,anon){const before=ACH.filter(achDone).map(x=>x[0]);
+ const L={kk:"kk-KZ",ru:"ru-RU",en:"en-GB"}[S.set.lang];const dd=new Date().toLocaleDateString(L,{day:"numeric",month:"short"}).replace(".","");
+ S.my.push({c:id,a,d:dd,m,match:comp()?1:0,anon:anon?1:0,honor:S.from==="honor"&&S.honor.trim()?1:0,fam:S.from==="fam"?1:0});S.extra[id]=(S.extra[id]||0)+a;
+ LIVE.unshift({you:1,anon,city:S.user.city,a,t:get(id).title,col:"#e0a83e"});LIVE=LIVE.slice(0,4);
+ const cp=comp();S.lastMatch=0;if(cp&&cp.used<cp.fund){const mt=Math.min(a*cp.x,cp.fund-cp.used);cp.used+=mt;S.extra[id]+=mt;S.lastMatch=mt}
+ S.newAch=ACH.filter(achDone).map(x=>x[0]).filter(x=>!before.includes(x));if(S.chats)ensureFundChat(id)}
+
+let phKey=null;const fileIn=$("#file");
+fileIn.addEventListener("change",()=>{const f=fileIn.files[0];fileIn.value="";if(!f||!phKey)return;
+ if(phKey.startsWith("doc:")){S.ap.docs[phKey.slice(4)]=f.name;set({},1);toast(t("Документ загружен"));return}
+ const img=new Image();const url=URL.createObjectURL(f);
+ img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=img.width*k;cv.height=img.height*k;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  PH[phKey]=cv.toDataURL("image/jpeg",.8);if(phKey.startsWith("st-")&&phKey.endsWith("-0"))PH["s-"+phKey.split("-")[1]]=PH[phKey];savePH();URL.revokeObjectURL(url);set({},1);toast(t("Фото вставлено"))};img.src=url});
+
+app.addEventListener("click",e=>{
+ const p=e.target.closest("[data-ph]");if(p){e.stopPropagation();phKey=p.dataset.ph;fileIn.click();return}
+ const b=e.target.closest("button,[data-close-bg]");if(!b)return;const d=b.dataset;
+ if("closeBg" in d){if(e.target===b)set({sheet:null,done:null},1);return}
+ if("regNext" in d){S.reg.st++;set({},1)}
+ else if("regBack" in d){S.reg.st=Math.max(0,S.reg.st-1);set({},1)}
+ else if("egov" in d){Object.assign(S.reg,{st:3,egov:1,name:S.reg.name||"Әділжан"});set({},1);toast(t("Прототип: в полной версии откроется eGov Mobile"))}
+ else if(d.rcity){S.reg.city=d.rcity;set({},1)}
+ else if("regDone" in d){set({user:{name:S.reg.name.trim(),city:S.reg.city,phone:S.reg.phone,egov:S.reg.egov},tab:"home"});toast(t("Добро пожаловать в Meiir"))}
+ else if("logout" in d){set({user:null,page:null,reg:{st:0,phone:"",code:"",name:"",city:"Алматы",egov:0}})}
+ else if(d.lang){S.set.lang=d.lang;set({},1)}
+ else if(d.chat){const c=chatOf(d.chat);c.un=0;set({page:"chat",chat:d.chat,msg:"",sheet:null,spamShow:0})}
+ else if(d.fchat){ensureFundChat(d.fchat);const c=chatOf(d.fchat);c.un=0;set({page:"chat",chat:d.fchat,msg:"",id:null})}
+ else if(d.chatfr){ensureFrChat(d.chatfr);chatOf(d.chatfr).un=0;set({page:"chat",chat:d.chatfr,msg:""})}
+ else if("chatBack" in d)set({page:"chats",chat:null});
+ else if(d.ctab)set({ctab:d.ctab},1);
+ else if("send" in d){const i=document.getElementById("msg");sendMsg(i?i.value:S.msg)}
+ else if(d.qr)sendMsg(t(d.qr));
+ else if("attach" in d)set({sheet:"share"},1);
+ else if(d.sharec)sendMsg("",d.sharec);
+ else if("spamshow" in d)set({spamShow:1},1);
+ else if("block" in d){S.chats=S.chats.filter(c=>c.id!=="spam");set({page:"chats",chat:null});toast(t("Аккаунт заблокирован. Модератор проверит жалобу"))}
+ else if(d.page)set({page:d.page});
+ else if("pageClose" in d)set({page:null,sheet:null});
+ else if(d.set){if(d.set==="fri")S.friday=S.friday?0:1;else S.set[d.set]=S.set[d.set]?0:1;if(d.set==="anon")S.anonNow=null;set({},1)}
+ else if("anon" in d){S.anonNow=(S.anonNow??S.set.anon)?0:1;set({},1)}
+ else if("apply" in d){S.ap={st:0,type:"person",cat:"med",title:"",goal:"",docs:{},agree:0};set({page:"apply",id:null,sheet:null})}
+ else if(d.aptype){S.ap.type=d.aptype;S.ap.docs={};set({},1)}
+ else if(d.apcat){S.ap.cat=d.apcat;S.ap.docs={};set({},1)}
+ else if("apNext" in d){S.ap.st++;set({})}
+ else if("apBack" in d){S.ap.st--;set({})}
+ else if("apFill" in d){docList().forEach((x,i)=>S.ap.docs[x]||(S.ap.docs[x]=["scan_","photo_","doc_"][i%3]+(i+1)+".pdf"));set({},1)}
+ else if("apSend" in d){S.apps.unshift({t:S.ap.title.trim(),st:1});S.ap.st=3;set({})}
+ else if(d.doc){phKey="doc:"+d.doc;fileIn.click()}
+ else if(d.adv){const x=S.apps[+d.adv];x.st=x.st===1?3:x.st===2?1:x.st===3?4:x.st;set({},1);toast(x.st===4?t("Сбор опубликован с отметкой «Проверено Meiir»"):t("Статус обновлён"))}
+ else if(d.ftab)set({ftab:d.ftab},1);
+ else if(d.org)set({sheet:"org:"+d.org},1);
+ else if(d.ach)set({sheet:"ach:"+d.ach},1);
+ else if("report" in d)set({sheet:"report",rep:null},1);
+ else if("repSend" in d){set({sheet:null},1);toast(t("Жалоба отправлена. Проверим за 24 часа, вы получите ответ"))}
+ else if("invite" in d){S.invited=1;set({},1);toast(t("Ссылка-приглашение скопирована"))}
+ else if(d.role){set({role:d.role,qid:null,page:null,sheet:null,done:null,...(d.open?{id:d.open,tab:"find"}:{id:null,tab:"home"})});if(d.role!=="donor")toast(t("Демо-режим: так это видит {who}",{who:t(d.role==="mod"?"модератор":"фонд")}))}
+ else if("zgo" in d)set({sheet:"zakat"},1);
+ else if("zpay" in d){const zk=Math.round(zsum()*.025);const L=S.zpick.filter(id=>ZOK.includes(id)&&pct(get(id))<100);const each=Math.floor(zk/L.length);L.forEach(id=>give(id,each,"once",S.set.anon));S.zpaid+=each*L.length;leaves();set({sheet:null,page:null,tab:"me"});toast(t("Зекет {sum} отправлен. Отчёты придут по каждому сбору",{sum:fm(each*L.length)}))}
+ else if("cjoin" in d){const c=COMP.find(x=>x.code===String(S.cc).trim().toUpperCase());if(c){set({company:c.id},1);toast(t("Подключено: {name}",{name:t(c.name)}))}else toast(t("Код не найден. Попробуйте DALA"))}
+ else if(d.q)set({qid:d.q,mc:{},rj:null});
+ else if("qback" in d)set({qid:null});
+ else if(d.rj)set({rj:d.rj},1);
+ else if(d.qact){const x=S.queue.find(q=>q.id===S.qid);x.st=d.qact;const ap=S.apps.find(a=>a.t===x.t);if(ap){ap.st=d.qact==="ok"?4:d.qact==="need"?2:0;if(d.qact==="need")ap.need=S.rj}
+  set({qid:null});toast(t(d.qact==="ok"?"Сбор одобрен и опубликован":d.qact==="need"?"Заявителю отправлен запрос документа":"Заявка отклонена, заявитель получит причину"))}
+ else if(d.rq){const [i,a]=d.rq.split("|");S.reportsQ.splice(+i,1);set({},1);toast(t(a==="freeze"?"Выплаты заморожены до проверки":"Жалоба закрыта"))}
+ else if(d.frep)set({sheet:"frep:"+d.frep,fr:"",fst:"Итог"},1);
+ else if(d.fst)set({fst:d.fst},1);
+ else if(d.fpub){REPORTS.unshift({id:"rx"+Date.now(),c:d.fpub,t:S.fst,x:S.fr.trim(),d:"Только что",k:"ДО/ПОСЛЕ",r:0,ba:1});S.fundReq=Math.max(0,S.fundReq-1);set({sheet:null},1);toast(t("Отчёт отправлен модератору и появится в ленте доноров"))}
+ else if(d.htab)set({htab:d.htab},1);
+ else if(d.bg)set({blood:d.bg},1);
+ else if(d.book){const [c,slot]=d.book.split("|");set({bloodBook:{c,slot}},1);toast(t("Вы записаны: {slot}",{slot:t(slot)}))}
+ else if(d.vol){const i=S.volJoined.indexOf(d.vol);i<0?S.volJoined.push(d.vol):S.volJoined.splice(i,1);set({},1);if(i<0)toast(t("Координатор свяжется с вами накануне"))}
+ else if("addfriend" in d)set({sheet:"friend",frPhone:""},1);
+ else if(d.fradd!=null){S.friends.unshift({n:"Арман",lv:"Тұқым",last:"Только что присоединился",col:"#b5513f"});S.invited=1;set({sheet:null},1);toast(t("Приглашение отправлено. Арман уже в Meiir и добавлен в друзья"))}
+ else if(d.rem){S.rem[d.rem]=S.rem[d.rem]?0:1;set({},1)}
+ else if("famgive" in d){set({page:null,tab:"find",from:"fam"});toast(t("Выберите сбор: пожертвование пойдёт от семьи"))}
+ else if(d.from)set({from:d.from},1);
+ else if(d.hk)set({honorKind:d.hk},1);
+ else if(d.open)set({id:d.open,sheet:null,done:null,story:null,page:null});
+ else if(d.story){S.seen.includes(d.story)||S.seen.push(d.story);set({story:{id:d.story,i:0}},1)}
+ else if("sx" in d)set({story:null},1);
+ else if("sn" in d)nextSlide();
+ else if("sp" in d)set({story:{id:S.story.id,i:Math.max(0,S.story.i-1)}},1);
+ else if(d.cat)set({cat:d.cat},1);
+ else if(d.tab)set({tab:d.tab,id:null,sheet:null,done:null,...(d.h?{htab:d.h}:{})});
+ else if("back" in d)set({id:null});
+ else if("help" in d)set({sheet:"give",done:null,anonNow:null,from:S.from==="fam"?"fam":"me"},1);
+ else if("close" in d)set({sheet:null,done:null},1);
+ else if(d.mode)set({mode:d.mode},1);
+ else if(d.amt)set({amt:+d.amt,custom:""},1);
+ else if(d.pay)set({pay:d.pay},1);
+ else if(d.like){const i=S.liked.indexOf(d.like);i<0?S.liked.push(d.like):S.liked.splice(i,1);set({},1)}
+ else if("friday" in d){set({friday:S.friday?0:1},1);toast(S.friday?t("Каждую пятницу 1 000 ₸ уйдёт в самый срочный сбор"):t("Пятничная садака выключена"))}
+ else if(d.quick){const a=+d.quick;give(d.c,a,"once",S.set.anon);leaves();set({},1);const na=S.newAch.map(id=>t(ACH.find(x=>x[0]===id)[2]));
+  toast(t("Рахмет! {sum} ушли на «{title}»",{sum:fm(a),title:t(get(d.c).title)})+(na.length?" · "+t("Новая награда: {name}",{name:na.join(", ")}):""))}
+ else if(d.toast)toast(t(d.toast));
+ else if("payGo" in d){const a=S.custom?+S.custom||0:S.amt;if(a<100)return;const an=S.anonNow??S.set.anon;give(S.id,a,S.mode,an);if(S.from==="fam")S.family.pot=Math.max(0,S.family.pot-a);set({done:{a,m:S.mode,anon:an,from:S.from,honor:S.honor.trim(),hk:S.honorKind},custom:""},1);leaves()}
+ else if("gotoMy" in d)set({tab:"me",id:null,sheet:null,done:null,page:null});
+});
+app.addEventListener("change",e=>{const x=e.target;if(x.dataset.zp){const i=S.zpick.indexOf(x.dataset.zp);i<0?S.zpick.push(x.dataset.zp):S.zpick.splice(i,1);set({},1);return}if(x.dataset.mc){S.mc[x.dataset.mc]=x.checked;set({},1);return}if(x.id==="ap-agree"){S.ap.agree=x.checked?1:0;set({},1)}else if(x.dataset.rep!=null){S.rep=+x.dataset.rep;set({},1)}});
+app.addEventListener("keydown",e=>{if(e.target.id==="msg"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();sendMsg(e.target.value);setTimeout(()=>document.getElementById("msg")?.focus(),0);return}const p=e.target.closest("[data-ph]");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();phKey=p.dataset.ph;fileIn.click()}});
+app.addEventListener("input",e=>{const x=e.target;
+ if(x.id==="custom")S.custom=x.value.replace(/\D/g,"").slice(0,7);else if(x.id==="q")S.q=x.value;
+ else if(x.id==="reg-phone")S.reg.phone=x.value.replace(/[^\d ]/g,"").slice(0,13);else if(x.id==="reg-code")S.reg.code=x.value.replace(/\D/g,"").slice(0,4);else if(x.id==="reg-name")S.reg.name=x.value.slice(0,40);
+ else if(x.id==="set-name"){S.user.name=x.value.slice(0,40);return}else if(x.id&&x.id.startsWith("zk-"))S.zk[x.id.slice(3)]=x.value.replace(/\D/g,"").slice(0,12);else if(x.id==="cc"){S.cc=x.value;return}else if(x.id==="msg"){S.msg=x.value.slice(0,500);return}else if(x.id==="fr")S.fr=x.value.slice(0,140);
+ else if(x.id==="fr-phone"){S.frPhone=x.value;return}else if(x.id==="honor")S.honor=x.value.slice(0,40);else if(x.id==="ap-title")S.ap.title=x.value.slice(0,80);else if(x.id==="ap-goal")S.ap.goal=x.value.replace(/\D/g,"").slice(0,9);else return;
+ const pos=x.selectionStart,id=x.id;set({},1);const i=document.getElementById(id);if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(z){}}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(S.story)set({story:null},1);else if(S.sheet)set({sheet:null,done:null},1)}
+ if(S.story&&e.key==="ArrowRight")nextSlide();if(S.story&&e.key==="ArrowLeft")set({story:{id:S.story.id,i:Math.max(0,S.story.i-1)}},1)});
+setInterval(()=>{const box=document.getElementById("live");if(!box||document.hidden)return;LIVE.unshift(randEv());LIVE=LIVE.slice(0,4);box.innerHTML=LIVE.map((x,i)=>evHTML(x,i===0)).join("")},3500);
+
+function start(d){S={...structuredClone(D0),...(d&&d.my&&d.reg&&d.set&&d.family&&d.chats?d:{}),story:null};if(!S.queue)S.queue=structuredClone(Q0);if(!S.chats)S.chats=structuredClone(CH0);LIVE=[randEv(),randEv(),randEv(),randEv()];render();
+ fetch("i18n.csv").then(r=>r.ok?r.text():"").then(txt=>{parseCSV(txt).slice(1).forEach(r=>{if(r[0])T[r[0]]={kk:r[1]||"",en:r[2]||""}});render()}).catch(()=>{})}
+window.claude?.hot?.snapshot?.(()=>({...S,story:null,typing:null}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+</script>
+</body>
+</html>

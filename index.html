@@ -260,6 +260,10 @@ li::marker { color: var(--hi); }
 .detail p { margin: 0; color: var(--muted); max-width: 62ch; }
 .detail.swap { animation: swap .45s ease; }
 @keyframes swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mlinks { display: flex; flex-wrap: wrap; gap: 10px; }
+.mlinks a { display: inline-block; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: inherit; text-decoration: none; font-weight: 600; transition: background .2s, border-color .2s; }
+.mlinks a:first-child { background: var(--accent); border-color: transparent; color: #fff; }
+.mlinks a:hover { border-color: var(--hi); }
 .loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .loop div { position: relative; padding: 14px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); text-align: center; font-size: .9rem; font-weight: 500; }
 .loop div:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--hi); z-index: 1; }
@@ -473,7 +477,7 @@ li::marker { color: var(--hi); }
   <div class="vert" aria-hidden="true">彼岸花</div>
 
   <button class="bub" type="button" data-go="about" id="b-about" style="--s:150;--k:14;--d:9s;--m:13s"><span class="fl"><span class="core"><span class="t">About</span><span class="u">who I am</span></span></span></button>
-  <button class="bub ash" type="button" data-go="work" id="b-work" style="--s:172;--k:18;--d:10s;--dl:-3s;--m:11s"><span class="fl"><span class="core"><span class="t">Work</span><span class="u">4 cases</span></span></span></button>
+  <button class="bub ash" type="button" data-go="work" id="b-work" style="--s:172;--k:18;--d:10s;--dl:-3s;--m:11s"><span class="fl"><span class="core"><span class="t">Work</span><span class="u">5 cases</span></span></span></button>
   <button class="bub" type="button" data-go="journey" id="b-journey" style="--s:140;--k:10;--d:11s;--dl:-5s;--m:14s"><span class="fl"><span class="core"><span class="t">Journey</span><span class="u">2026 →</span></span></span></button>
   <button class="bub ash" type="button" data-go="education" id="b-education" style="--s:146;--k:12;--d:8s;--dl:-2s;--m:12s"><span class="fl"><span class="core"><span class="t">Education</span><span class="u">Qairu</span></span></span></button>
   <button class="bub" type="button" data-go="skills" id="b-skills" style="--s:148;--k:16;--d:12s;--dl:-7s;--m:10s"><span class="fl"><span class="core"><span class="t">Skills</span><span class="u">7 skills</span></span></span></button>
@@ -516,6 +520,26 @@ li::marker { color: var(--hi); }
   <section class="panel" data-key="work" hidden>
     <div class="phead rv"><h2 tabindex="-1">Work</h2><p>tap a card to open the case</p></div>
     <div class="work">
+      <button class="wcard glass rv" type="button" data-case="meiir" id="case-meiir">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <circle cx="160" cy="100" r="62" style="fill:none;stroke:var(--ash);stroke-opacity:.25;stroke-dasharray:4 6"><animateTransform attributeName="transform" type="rotate" from="0 160 100" to="360 160 100" dur="40s" repeatCount="indefinite"/></circle>
+            <path d="M160 150V96" style="stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round"/>
+            <path d="M160 112C140 110 128 96 128 80C146 80 158 92 160 112Z" style="fill:var(--accent);opacity:.85"><animateTransform attributeName="transform" type="rotate" values="-4 160 112;4 160 112;-4 160 112" dur="4s" repeatCount="indefinite"/></path>
+            <path d="M160 100C180 98 192 84 192 68C174 68 162 80 160 100Z" style="fill:var(--hi);opacity:.85"><animateTransform attributeName="transform" type="rotate" values="4 160 100;-4 160 100;4 160 100" dur="4.6s" repeatCount="indefinite"/></path>
+            <path d="M96 162C120 146 140 150 160 152C180 150 200 146 224 162" style="fill:none;stroke:var(--ash);stroke-opacity:.6;stroke-width:2.5;stroke-linecap:round"/>
+            <circle cx="150" cy="56" r="3" style="fill:var(--hi)"><animate attributeName="cy" values="40;96" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></circle>
+            <circle cx="172" cy="50" r="2.5" style="fill:var(--accent)"><animate attributeName="cy" values="36;90" dur="3.6s" begin="-1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.6s" begin="-1.2s" repeatCount="indefinite"/></circle>
+            <g style="font:600 10px ui-monospace,monospace;fill:var(--ash);opacity:.7"><text x="26" y="34">VERIFIED</text><text x="232" y="34">REPORTS</text><text x="26" y="184">KK · RU · EN</text></g>
+          </svg>
+        </div>
+        <div class="winfo">
+          <div class="tags"><span>CHARITY APP</span><span>PROTOTYPE</span><span>LIVE DEMO</span></div>
+          <h3>Meiir</h3>
+          <p>A charity app for Kazakhstan with verified fundraisers and before-and-after reports. Landing page and a clickable prototype you can try.</p>
+          <span class="more">View case study <span aria-hidden="true">→</span></span>
+        </div>
+      </button>
       <button class="wcard glass rv" type="button" data-case="trainer" id="case-trainer">
         <div class="art" aria-hidden="true">
           <svg class="maze" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
@@ -1152,6 +1176,14 @@ li::marker { color: var(--hi); }
     { l: 'Presentation', h: 'Presenting the project', p: 'I presented the project and prepared the presentation.' }
   ];
   var cases = {
+    meiir: {
+      tags: ['CHARITY APP', 'PROTOTYPE', 'KK · RU · EN'],
+      title: 'Meiir',
+      where: 'Own project · December 2026 · prototype stage',
+      ov: 'Meiir is a charity app for Kazakhstan. Every fundraiser is checked against documents, money goes straight to the foundation, and donors later see receipts and before-and-after photos.',
+      bullets: ['Made a landing page that explains the trust problem, how verification works, the features and the app screens.', 'Made a clickable prototype that opens in the browser: sign up, help a fundraiser, read reports, or log in as a moderator or a foundation.', 'Both work in Kazakh, Russian and English.'],
+      links: [['Open the landing page', 'meiir/'], ['Try the prototype', 'meiir/app/']]
+    },
     trainer: {
       tags: ['GAME', 'AI-ASSISTED', 'AIF'],
       title: 'Incident exit-procedure trainer for Alem AI',
@@ -1223,6 +1255,12 @@ li::marker { color: var(--hi); }
       var lp = document.createElement('div'); lp.className = 'loop';
       c.loop.forEach(function (t) { var d = document.createElement('div'); d.textContent = t; lp.appendChild(d); });
       mBody.appendChild(lp);
+    }
+    if (c.links) {
+      var h5 = document.createElement('h4'); h5.textContent = 'See it live'; mBody.appendChild(h5);
+      var lk = document.createElement('div'); lk.className = 'mlinks';
+      c.links.forEach(function (l) { var a = document.createElement('a'); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l[0] + ' \u2197'; lk.appendChild(a); });
+      mBody.appendChild(lk);
     }
     modal.hidden = false; document.documentElement.classList.add('lock'); sheet.scrollTop = 0;
     $('#m-close').focus();

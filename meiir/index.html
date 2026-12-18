@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meiir</title>
+<meta name="claude:search" content="Лендинг благотворительного приложения Meiir для Казахстана: проверенные сборы, документы, отчёты «до и после». Описание проблемы доверия, как работает проверка, функции, скриншоты приложения и кнопка открыть прототип. Зелёно-золотой сайт на трёх языках: казахский, русский, английский. Landing page for a charity donation app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ec,#0e1c16);--card:light-dark(#fff,#16291f);--ink:light-dark(#17261f,#f3ecdd);--mute:light-dark(#55645c,#b4bfb6);
+--g:#1f4d3a;--gd:light-dark(#173c2d,#0a1611);--gold:#e0a83e;--cream:light-dark(#f3ead8,#13241c);--line:light-dark(#e6dcc8,#26402f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,46px);max-width:20ch}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
+.btn.pri{background:var(--gold);color:#1b1408}
+.btn.pri:hover{background:#ebb853}
+.btn.sec{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--g) 94%,transparent);backdrop-filter:blur(8px);color:#f6efe0}
+header .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:12px}
+nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav.links a{text-decoration:none;opacity:.85}nav.links a:hover{opacity:1}
+.lang{display:flex;background:#ffffff1a;border-radius:999px;padding:3px}
+.lang button{font:600 14px/1 inherit;font-family:inherit;color:inherit;background:none;border:0;min-width:44px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#f6efe0;color:var(--g)}
+header .btn{min-height:42px;font-size:15px;padding:0 18px}
+@media(max-width:980px){nav.links{display:none}.lang{margin-left:auto}}
+@media(max-width:560px){header .btn{display:none}}
+
+/* hero */
+.hero{background:var(--g);color:#f6efe0;padding:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(760px,calc(100svh - 62px))}
+.hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero h1{font-size:clamp(36px,5vw,58px);max-width:15ch}
+.hero .lead{color:#d9e3d9;margin:0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:#cfe0d3;padding:0;margin:4px 0 0;list-style:none}
+.ticks li{display:flex;gap:8px;align-items:center}
+.ticks li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1408' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;flex:none}
+.hero .pic{position:relative;background:url(img/a-san.jpg) center/cover;overflow:hidden}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--g) 0,#1f4d3a00 30%),linear-gradient(0deg,#0d241a99,#0d241a00 45%)}
+.phone{position:absolute;z-index:2;left:12%;bottom:-70px;width:min(290px,48%);border-radius:36px;border:9px solid #0f2219;box-shadow:0 30px 60px -20px #000a;overflow:hidden;background:#fbf6ec}
+.chip{position:absolute;z-index:3;right:6%;top:12%;background:#fbf6ec;color:#17261f;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -18px #000c;max-width:250px}
+.chip .ba{display:flex;gap:4px}
+.chip .ba img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.chip b{display:block;font-size:14px;line-height:1.25}
+.chip small{font-size:13px;color:#55645c;display:block;margin-top:2px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .pic{min-height:440px}.hero .pic::after{background:linear-gradient(180deg,var(--g) 0,#1f4d3a00 22%)}.phone{left:8%;width:min(240px,52%)}.chip{top:auto;bottom:24px;right:16px;max-width:210px}}
+
+/* problem */
+.prob{background:var(--bg)}
+.prob .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:44px}
+.prob .it{border-top:3px solid var(--g);padding-top:18px}
+:root[data-theme=dark] .prob .it{border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prob .it{border-color:var(--gold)}}
+.prob .it p{color:var(--mute);margin-top:10px}
+.prob .note{margin-top:40px;padding:20px 24px;background:var(--cream);border-radius:18px;max-width:880px;color:var(--mute)}
+.prob .note b{color:var(--ink)}
+@media(max-width:820px){.prob .grid{grid-template-columns:1fr}}
+
+/* how */
+.how{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;counter-reset:s}
+.step{background:var(--card);border-radius:22px;padding:24px;position:relative}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--g);color:#f6efe0;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:18px}
+.step:last-child .n{background:var(--gold);color:#1b1408}
+.step p{color:var(--mute);margin-top:8px;font-size:16px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* before / after */
+.ba-sec{background:var(--gd);color:#f6efe0}
+.ba-sec .lead{color:#c9d6cc}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px}
+.pair .ph{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:22px;overflow:hidden}
+.pair figure{margin:0;position:relative}
+.pair figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.pair figcaption{position:absolute;left:12px;top:12px;background:#0f2219cc;color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+.pair figure+figure figcaption{background:var(--gold);color:#1b1408}
+.pair h3{margin-top:16px}
+.pair p{color:#c9d6cc;margin-top:6px;font-size:16px}
+.small{font-size:13px;opacity:.75;margin-top:28px}
+@media(max-width:820px){.pairs{grid-template-columns:1fr}}
+
+/* features */
+.feat .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:44px}
+.feat .f{background:var(--bg);padding:26px 24px;display:flex;gap:16px}
+.feat .f svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--cream);stroke:var(--g);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .feat .f svg{stroke:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat .f svg{stroke:var(--gold)}}
+.feat .f p{color:var(--mute);font-size:16px;margin-top:6px}
+@media(max-width:1000px){.feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.feat .grid{grid-template-columns:1fr}}
+
+/* screens */
+.scr{background:var(--cream)}
+.scr .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:var(--g);color:#f6efe0;cursor:pointer;display:grid;place-items:center}
+.arrows svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 2px 12px;scrollbar-width:thin}
+.rail figure{flex:none;width:min(260px,72vw);margin:0;scroll-snap-align:start}
+.rail img{border-radius:28px;border:7px solid #0f2219;box-shadow:0 24px 40px -24px #0f2219aa;aspect-ratio:390/844;object-fit:cover;width:100%;background:#fbf6ec}
+.rail figcaption{margin-top:14px}
+.rail figcaption b{display:block;font-size:17px}
+.rail figcaption span{color:var(--mute);font-size:15px}
+
+/* who */
+.who .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.who .c{border-radius:22px;padding:26px 24px;background:var(--card);border:1px solid var(--line)}
+.who .c:first-child{background:var(--g);color:#f6efe0;border:0}
+.who .c:first-child p{color:#c9d6cc}
+.who .c p{color:var(--mute);margin-top:8px;font-size:16px}
+@media(max-width:1000px){.who .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.who .grid{grid-template-columns:1fr}}
+
+/* road */
+.road{background:var(--cream)}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px;gap:0}
+.tl .s{padding:0 16px 0 0;position:relative}
+.tl .bar{height:10px;background:var(--line);border-radius:5px;margin-bottom:18px;margin-right:-16px}
+.tl .s:first-child .bar{background:var(--gold)}
+.tl .s:last-child .bar{margin-right:0}
+.tl b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.tl h3{margin-top:4px}
+.tl p{color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:900px){.tl{grid-template-columns:1fr;gap:22px}.tl .s{padding:0 0 0 26px}.tl .bar{position:absolute;left:0;top:4px;bottom:-26px;width:8px;height:auto;margin:0}.tl .s:last-child .bar{bottom:0}}
+
+/* cta */
+.cta{background:var(--g);color:#f6efe0;text-align:center}
+.cta .in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.cta img{width:96px;height:96px;border-radius:24px}
+.cta h2{max-width:22ch}
+.cta .lead{color:#c9d6cc;margin:0}
+footer{background:var(--gd);color:#b9c7bd;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer.band{padding-block:26px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="in">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="">Meiir</a>
+  <nav class="links">
+   <a href="#problem" data-i="nProb">Проблема</a>
+   <a href="#how" data-i="nHow">Как работает</a>
+   <a href="#features" data-i="nFeat">Функции</a>
+   <a href="#screens" data-i="nScr">Экраны</a>
+   <a href="#road" data-i="nRoad">Планы</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Язык">
+   <button type="button" id="l-kk" data-l="kk" aria-pressed="false">KK</button>
+   <button type="button" id="l-ru" data-l="ru" aria-pressed="true">RU</button>
+   <button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn pri" href="app/" data-i="open">Открыть прототип</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="txt">
+  <h1 data-i="h1">Помощь, которая доходит. И это видно.</h1>
+  <p class="lead" data-i="hLead">Meiir — приложение для пожертвований в Казахстане. Каждый сбор проверяется по документам, деньги идут напрямую фонду, а после — отчёт с чеками и фото «до и после».</p>
+  <div class="ctas">
+   <a class="btn pri" href="app/" data-i="open">Открыть прототип</a>
+   <a class="btn sec" href="#how" data-i="hHow">Как это работает</a>
+  </div>
+  <ul class="ticks">
+   <li data-i="t1">Только проверенные сборы</li>
+   <li data-i="t2">Отчёт по каждому сбору</li>
+   <li data-i="t3">Қазақша · Русский · English</li>
+  </ul>
+ </div>
+ <div class="pic" role="img" aria-label="Мальчик идёт в школу по осеннему парку">
+  <img class="phone shot" data-s="home" src="shots/home-ru.jpg" alt="Главный экран приложения Meiir">
+  <div class="chip">
+   <div class="ba"><img src="img/b-san.jpg" alt=""><img src="img/a-san.jpg" alt=""></div>
+   <div><b data-i="chipT">Санжар снова ходит в школу</b><small data-i="chipS">Отчёт фонда · до и после</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="band prob" id="problem">
+ <div class="in">
+  <h2 data-i="pH">Люди хотят помогать, но не знают, кому верить</h2>
+  <div class="grid">
+   <div class="it"><h3 data-i="p1h">Фейковые сборы</h3><p data-i="p1p">Просьбы «переведите на карту» в Instagram и WhatsApp сложно проверить. Мошенники пользуются чужим горем, и люди перестают давать вовсе.</p></div>
+   <div class="it"><h3 data-i="p2h">Нет обратной связи</h3><p data-i="p2p">В банковских приложениях есть список фондов и кнопка «пожертвовать». Что случилось с деньгами дальше, донор обычно не узнаёт.</p></div>
+   <div class="it"><h3 data-i="p3h">Помощь разрознена</h3><p data-i="p3p">Сборы, донорство крови, волонтёрство и вещи живут в разных местах. Регулярная садака и зекет — в отдельных сервисах.</p></div>
+  </div>
+  <p class="note" data-i="pNote"><b>Запрос есть и у государства.</b> В 2025 году Минтруда РК искало единую цифровую платформу для спонсоров и меценатов с упором на прозрачность и проверку нуждающихся.</p>
+ </div>
+</section>
+
+<section class="band how" id="how">
+ <div class="in">
+  <h2 data-i="hH">Четыре шага от просьбы до отчёта</h2>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><h3 data-i="s1h">Сбор подаётся с документами</h3><p data-i="s1p">Фонд или семья загружает удостоверение, медзаключение, счёт клиники. Без документов сбор не публикуется.</p></div>
+   <div class="step"><div class="n">2</div><h3 data-i="s2h">Модератор проверяет</h3><p data-i="s2p">Автопроверки и оценка риска, затем три ручные проверки: документы, звонок в клинику, реквизиты фонда.</p></div>
+   <div class="step"><div class="n">3</div><h3 data-i="s3h">Вы помогаете в один тап</h3><p data-i="s3p">Разово, ежемесячно или по пятницам. Деньги идут напрямую на счёт проверенного фонда, не через Meiir.</p></div>
+   <div class="step"><div class="n">4</div><h3 data-i="s4h">Фонд отчитывается</h3><p data-i="s4p">Чеки, акты и фото «до и после» по каждому закрытому сбору. Донор получает уведомление.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ba-sec">
+ <div class="in">
+  <h2 data-i="bH">Отчёт «до и после» — главное отличие</h2>
+  <p class="lead" data-i="bLead">Донор видит не только сумму, но и результат: человека после операции, отремонтированную комнату, накормленных животных.</p>
+  <div class="pairs">
+   <div class="pair">
+    <div class="ph"><figure><img src="img/b-san.jpg" alt="Мальчик в больничной палате" loading="lazy"><figcaption data-i="before">До</figcaption></figure><figure><img src="img/a-san.jpg" alt="Мальчик идёт в школу" loading="lazy"><figcaption data-i="after">После</figcaption></figure></div>
+    <h3 data-i="b1h">Санжар снова ходит в школу</h3>
+    <p data-i="b1p">Операция прошла успешно, позади три недели реабилитации. Фонд приложил счёт клиники и выписку.</p>
+   </div>
+   <div class="pair">
+    <div class="ph"><figure><img src="img/b-dom.jpg" alt="Старая комната в доме престарелых" loading="lazy"><figcaption data-i="before">До</figcaption></figure><figure><img src="img/a-dom.jpg" alt="Отремонтированная комната" loading="lazy"><figcaption data-i="after">После</figcaption></figure></div>
+    <h3 data-i="b2h">Новые комнаты в доме престарелых</h3>
+    <p data-i="b2p">Ремонт, кровати и тёплые окна. В отчёте — акт выполненных работ и фото каждой комнаты.</p>
+   </div>
+  </div>
+  <p class="small" data-i="bNote">Истории и фото — примеры из прототипа, изображения созданы ИИ.</p>
+ </div>
+</section>
+
+<section class="band feat" id="features">
+ <div class="in">
+  <h2 data-i="fH">Всё, чтобы помогать было легко и регулярно</h2>
+  <div class="grid">
+   <div class="f"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><h3 data-i="f1h">Проверенные организации</h3><p data-i="f1p">Дома престарелых, приюты, детские дома и фонды с подтверждёнными документами.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><h3 data-i="f2h">Садака в один тап</h3><p data-i="f2p">200, 500 или 1000 ₸ на самый срочный сбор прямо с главного экрана.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><h3 data-i="f3h">Регулярная помощь</h3><p data-i="f3p">Ежемесячно или каждую пятницу. Напоминания о Рамадане, айтах и Дне донора.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 6v2M12 16v2"/></svg><div><h3 data-i="f4h">Калькулятор зекета</h3><p data-i="f4p">Нисаб по цене золота НБРК, 2,5% и распределение по подходящим сборам.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.6 4.5 4.5"/></svg><div><h3 data-i="f5h">Семья и друзья</h3><p data-i="f5p">Общая семейная копилка, помощь от имени близких или в чью-то память, лента друзей.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h3M8 11h3M8 15h3M14 7h2M14 11h2M14 15h2"/></svg><div><h3 data-i="f6h">Компании удваивают</h3><p data-i="f6p">Работодатель добавляет к вашей помощи свою сумму, отделы соревнуются в рейтинге.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 01-12 0c0-3.5 3-7 6-11z"/></svg><div><h3 data-i="f7h">Кровь, время и вещи</h3><p data-i="f7p">Где нужна ваша группа крови, запись в центр, волонтёрство с пожилыми, сбор вещей и еды.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h6"/></svg><div><h3 data-i="f8h">Чат с фондом без риска</h3><p data-i="f8p">Номер скрыт, просьбы «переведите на карту» отсекаются фильтром, есть кнопка жалобы.</p></div></div>
+   <div class="f"><svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-4 2.5-7 7-7 0 4-2.5 7-7 7z"/></svg><div><h3 data-i="f9h">Дерево Meiir и награды</h3><p data-i="f9p">Каждое доброе дело растит ваше дерево от «Тұқым» до «Бәйтерек». 22 награды за серии и направления.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band scr" id="screens">
+ <div class="in">
+  <div class="top">
+   <h2 data-i="scH">Как это выглядит</h2>
+   <div class="arrows"><button type="button" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail">
+   <figure><img class="shot" data-s="home" src="shots/home-ru.jpg" alt="" loading="lazy"><figcaption><b data-i="c1h">Главная</b><span data-i="c1p">Сторис фондов, дерево, садака в один тап</span></figcaption></figure>
+   <figure><img class="shot" data-s="detail" src="shots/detail-ru.jpg" alt="" loading="lazy"><figcaption><b data-i="c2h">Сбор</b><span data-i="c2p">Метка «Проверено Meiir», прогресс, история</span></figcaption></figure>
+   <figure><img class="shot" data-s="rep" src="shots/rep-ru.jpg" alt="" loading="lazy"><figcaption><b data-i="c3h">Отчёты</b><span data-i="c3p">Чеки, акты и фото до и после</span></figcaption></figure>
+   <figure><img class="shot" data-s="help" src="shots/help-ru.jpg" alt="" loading="lazy"><figcaption><b data-i="c4h">Помощь</b><span data-i="c4p">Кровь, волонтёрство, вещи и еда</span></figcaption></figure>
+   <figure><img class="shot" data-s="mod" src="shots/mod-ru.jpg" alt="" loading="lazy"><figcaption><b data-i="c5h">Кабинет модератора</b><span data-i="c5p">Очередь заявок, оценка риска, жалобы</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band who">
+ <div class="in">
+  <h2 data-i="wH">Для кого Meiir</h2>
+  <div class="grid">
+   <div class="c"><h3 data-i="w1h">Доноры</h3><p data-i="w1p">Помогают тем, кому верят, и видят результат.</p></div>
+   <div class="c"><h3 data-i="w2h">Фонды и учреждения</h3><p data-i="w2p">Получают доверие, регулярных доноров и удобный кабинет для отчётов.</p></div>
+   <div class="c"><h3 data-i="w3h">Компании</h3><p data-i="w3p">Корпоративная благотворительность с удвоением и прозрачной статистикой.</p></div>
+   <div class="c"><h3 data-i="w4h">Государство</h3><p data-i="w4p">Видит, куда идут частные пожертвования, и кому ещё нужна помощь.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band road" id="road">
+ <div class="in">
+  <h2 data-i="rH">Где мы сейчас</h2>
+  <div class="tl">
+   <div class="s"><div class="bar"></div><b data-i="r1d">Декабрь 2026</b><h3 data-i="r1h">Прототип</h3><p data-i="r1p">Кликабельный прототип на трёх языках — готов.</p></div>
+   <div class="s"><div class="bar"></div><b data-i="r2d">Начало 2027</b><h3 data-i="r2h">Команда</h3><p data-i="r2p">Разработчики, дизайнер, партнёрские фонды.</p></div>
+   <div class="s"><div class="bar"></div><b data-i="r3d">2027</b><h3 data-i="r3h">MVP</h3><p data-i="r3p">Мобильное приложение, проверка сборов, платежи.</p></div>
+   <div class="s"><div class="bar"></div><b data-i="r4d">2027</b><h3 data-i="r4h">Пилот</h3><p data-i="r4p">Один город, только проверенные организации.</p></div>
+   <div class="s"><div class="bar"></div><b data-i="r5d">2028</b><h3 data-i="r5h">Рост</h3><p data-i="r5p">Весь Казахстан, компании, частные сборы.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cta">
+ <div class="in">
+  <img src="logo.jpg" alt="Логотип Meiir">
+  <h2 data-i="ctaH">Посмотрите, как это работает</h2>
+  <p class="lead" data-i="ctaP">Прототип открывается в браузере: можно пройти регистрацию, помочь сбору, посмотреть отчёты и войти как модератор или фонд.</p>
+  <a class="btn pri" href="app/" data-i="open">Открыть прототип</a>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="in">
+  <span data-i="foot1">Meiir (Мейір) — милосердие. Казахстан, 2026.</span>
+  <span data-i="foot2">Проект на стадии прототипа. Фото созданы ИИ.</span>
+ </div>
+</footer>
+
+<script>
+{
+const D={
+nProb:["Мәселе","Problem"],nHow:["Қалай жұмыс істейді","How it works"],nFeat:["Мүмкіндіктер","Features"],nScr:["Экрандар","Screens"],nRoad:["Жоспар","Roadmap"],
+open:["Прототипті ашу","Open prototype"],
+h1:["Көмек жетеді. Және бұл көрінеді.","Help that arrives. And you can see it."],
+hLead:["Meiir — Қазақстандағы қайырымдылық қосымшасы. Әр жинақ құжаттар бойынша тексеріледі, ақша тікелей қорға түседі, кейін чектер мен «дейін және кейін» фотолары бар есеп беріледі.","Meiir is a donation app for Kazakhstan. Every fundraiser is checked against documents, money goes straight to the charity, and afterwards you get a report with receipts and before-and-after photos."],
+hHow:["Қалай жұмыс істейді","How it works"],
+t1:["Тек тексерілген жинақтар","Verified fundraisers only"],t2:["Әр жинақ бойынша есеп","A report for every fundraiser"],t3:["Қазақша · Русский · English","Қазақша · Русский · English"],
+chipT:["Санжар қайтадан мектепке барады","Sanzhar is back at school"],chipS:["Қор есебі · дейін және кейін","Charity report · before and after"],
+pH:["Адамдар көмектескісі келеді, бірақ кімге сенерін білмейді","People want to help but don’t know whom to trust"],
+p1h:["Жалған жинақтар","Fake fundraisers"],p1p:["Instagram мен WhatsApp-тағы «картаға аударыңыз» деген өтініштерді тексеру қиын. Алаяқтар біреудің қайғысын пайдаланады, ал адамдар мүлде бермей қояды.","“Send it to my card” requests on Instagram and WhatsApp are hard to verify. Scammers exploit other people’s grief, and people stop giving at all."],
+p2h:["Кері байланыс жоқ","No feedback"],p2p:["Банк қосымшаларында қорлар тізімі мен «қайырымдылық» батырмасы бар. Ақшаның әрі қарай не болғанын донор әдетте білмейді.","Banking apps offer a list of charities and a “donate” button. What happened to the money next, the donor rarely finds out."],
+p3h:["Көмек бытыраңқы","Help is scattered"],p3p:["Жинақтар, қан тапсыру, волонтёрлік және заттар әр жерде. Тұрақты садақа мен зекет — бөлек сервистерде.","Fundraisers, blood donation, volunteering and goods live in different places. Regular sadaqa and zakat sit in separate services."],
+pNote:["<b>Мемлекетте де сұраныс бар.</b> 2025 жылы ҚР Еңбек министрлігі ашықтық пен мұқтаждарды тексеруге басымдық беретін демеушілер мен меценаттарға арналған бірыңғай цифрлық платформа іздеді.","<b>The state wants this too.</b> In 2025 Kazakhstan’s Ministry of Labour looked for a single digital platform for sponsors and patrons, focused on transparency and verifying those in need."],
+hH:["Өтініштен есепке дейін төрт қадам","Four steps from request to report"],
+s1h:["Жинақ құжаттармен беріледі","A fundraiser comes with documents"],s1p:["Қор немесе отбасы жеке куәлікті, медициналық қорытындыны, клиника шотын жүктейді. Құжатсыз жинақ жарияланбайды.","A charity or family uploads ID, a medical report and the clinic’s invoice. Without documents nothing is published."],
+s2h:["Модератор тексереді","A moderator checks it"],s2p:["Автотексерулер мен тәуекелді бағалау, содан кейін үш қолмен тексеру: құжаттар, клиникаға қоңырау, қор деректемелері.","Automatic checks and a risk score, then three manual checks: documents, a call to the clinic, the charity’s bank details."],
+s3h:["Сіз бір рет басып көмектесесіз","You help in one tap"],s3p:["Бір рет, ай сайын немесе жұма сайын. Ақша Meiir арқылы емес, тексерілген қордың шотына тікелей түседі.","Once, monthly or every Friday. Money goes straight to the verified charity’s account, not through Meiir."],
+s4h:["Қор есеп береді","The charity reports back"],s4p:["Әр жабылған жинақ бойынша чектер, актілер және «дейін және кейін» фотолары. Донорға хабарлама келеді.","Receipts, certificates and before-and-after photos for every closed fundraiser. The donor gets a notification."],
+bH:["«Дейін және кейін» есебі — басты айырмашылық","The before-and-after report is the difference"],
+bLead:["Донор тек соманы емес, нәтижені де көреді: отадан кейінгі адамды, жөнделген бөлмені, тамақтанған жануарларды.","Donors see not just the amount but the result: a person after surgery, a renovated room, fed animals."],
+before:["Дейін","Before"],after:["Кейін","After"],
+b1h:["Санжар қайтадан мектепке барады","Sanzhar is back at school"],b1p:["Ота сәтті өтті, үш апталық оңалту артта қалды. Қор клиника шоты мен үзіндісін тіркеді.","The surgery went well and three weeks of rehab are behind him. The charity attached the clinic invoice and discharge summary."],
+b2h:["Қарттар үйіндегі жаңа бөлмелер","New rooms at a care home"],b2p:["Жөндеу, төсектер және жылы терезелер. Есепте — орындалған жұмыстар актісі және әр бөлменің фотосы.","Renovation, beds and warm windows. The report includes the work completion certificate and photos of every room."],
+bNote:["Оқиғалар мен фотолар — прототиптегі мысалдар, суреттер ЖИ арқылы жасалған.","Stories and photos are examples from the prototype; images are AI-generated."],
+fH:["Көмектесу оңай әрі тұрақты болуы үшін бәрі бар","Everything to make giving easy and regular"],
+f1h:["Тексерілген ұйымдар","Verified organisations"],f1p:["Құжаттары расталған қарттар үйлері, баспаналар, балалар үйлері және қорлар.","Care homes, shelters, orphanages and charities with confirmed documents."],
+f2h:["Бір басумен садақа","Sadaqa in one tap"],f2p:["Басты экраннан ең шұғыл жинаққа 200, 500 немесе 1000 ₸.","200, 500 or 1,000 ₸ to the most urgent fundraiser, right from the home screen."],
+f3h:["Тұрақты көмек","Regular giving"],f3p:["Ай сайын немесе әр жұма. Рамазан, айттар және Донор күні туралы еске салғыштар.","Monthly or every Friday. Reminders for Ramadan, Eid and Donor Day."],
+f4h:["Зекет калькуляторы","Zakat calculator"],f4p:["ҰБ алтын бағасы бойынша нисаб, 2,5% және сәйкес жинақтарға бөлу.","Nisab from the National Bank gold price, 2.5%, and allocation to eligible fundraisers."],
+f5h:["Отбасы мен достар","Family and friends"],f5p:["Ортақ отбасылық қоржын, жақындар атынан немесе біреудің рухына көмек, достар лентасы.","A shared family pot, giving on behalf of loved ones or in someone’s memory, a friends feed."],
+f6h:["Компаниялар еселейді","Companies match"],f6p:["Жұмыс беруші сіздің көмегіңізге өз сомасын қосады, бөлімдер рейтингте жарысады.","Your employer adds its own amount to your gift, and departments compete on a leaderboard."],
+f7h:["Қан, уақыт және заттар","Blood, time and goods"],f7p:["Сіздің қан тобыңыз қайда керек, орталыққа жазылу, қарттармен волонтёрлік, заттар мен тамақ жинау.","Where your blood type is needed, booking a centre, volunteering with the elderly, collecting goods and food."],
+f8h:["Қормен қауіпсіз чат","Safe chat with the charity"],f8p:["Нөмір жасырын, «картаға аударыңыз» өтініштерін сүзгі ұстайды, шағым батырмасы бар.","Phone numbers are hidden, “send to my card” requests are filtered out, and there’s a report button."],
+f9h:["Meiir ағашы және марапаттар","The Meiir tree and awards"],f9p:["Әр игі іс ағашыңызды «Тұқымнан» «Бәйтерекке» дейін өсіреді. Сериялар мен бағыттар үшін 22 марапат.","Every good deed grows your tree from “Tuqym” to “Baiterek”. 22 awards for streaks and causes."],
+scH:["Бұл қалай көрінеді","What it looks like"],
+c1h:["Басты бет","Home"],c1p:["Қорлардың стористері, ағаш, бір басумен садақа","Charity stories, your tree, one-tap sadaqa"],
+c2h:["Жинақ","Fundraiser"],c2p:["«Meiir тексерген» белгісі, прогресс, оқиға","“Verified by Meiir” badge, progress, story"],
+c3h:["Есептер","Reports"],c3p:["Чектер, актілер және дейін-кейін фотолары","Receipts, certificates, before-and-after photos"],
+c4h:["Көмек","Help"],c4p:["Қан, волонтёрлік, заттар мен тамақ","Blood, volunteering, goods and food"],
+c5h:["Модератор кабинеті","Moderator console"],c5p:["Өтінімдер кезегі, тәуекел бағасы, шағымдар","Request queue, risk score, complaints"],
+wH:["Meiir кімге арналған","Who Meiir is for"],
+w1h:["Донорлар","Donors"],w1p:["Сенетін адамдарына көмектеседі және нәтижесін көреді.","Give to those they trust and see the result."],
+w2h:["Қорлар мен мекемелер","Charities and institutions"],w2p:["Сенім, тұрақты донорлар және есеп беруге ыңғайлы кабинет алады.","Gain trust, regular donors and an easy dashboard for reports."],
+w3h:["Компаниялар","Companies"],w3p:["Еселеу мен ашық статистикасы бар корпоративтік қайырымдылық.","Corporate giving with matching and transparent statistics."],
+w4h:["Мемлекет","Government"],w4p:["Жеке қайырымдылықтың қайда баратынын және кімге әлі көмек керек екенін көреді.","Sees where private donations go and who still needs help."],
+rH:["Біз қазір қай жердеміз","Where we are now"],
+r1d:["2026 жылғы желтоқсан","December 2026"],r1h:["Прототип","Prototype"],r1p:["Үш тілдегі басылатын прототип — дайын.","A clickable prototype in three languages — done."],
+r2d:["2027 жылдың басы","Early 2027"],r2h:["Команда","Team"],r2p:["Әзірлеушілер, дизайнер, серіктес қорлар.","Developers, a designer, partner charities."],
+r3d:["2027","2027"],r3h:["MVP","MVP"],r3p:["Мобильді қосымша, жинақтарды тексеру, төлемдер.","Mobile app, fundraiser verification, payments."],
+r4d:["2027","2027"],r4h:["Пилот","Pilot"],r4p:["Бір қала, тек тексерілген ұйымдар.","One city, verified organisations only."],
+r5d:["2028","2028"],r5h:["Өсу","Growth"],r5p:["Бүкіл Қазақстан, компаниялар, жеке жинақтар.","All of Kazakhstan, companies, personal fundraisers."],
+ctaH:["Қалай жұмыс істейтінін көріңіз","See how it works"],
+ctaP:["Прототип браузерде ашылады: тіркелуге, жинаққа көмектесуге, есептерді көруге және модератор немесе қор ретінде кіруге болады.","The prototype opens in your browser: sign up, support a fundraiser, browse reports, and log in as a moderator or a charity."],
+foot1:["Meiir (Мейір) — мейірімділік. Қазақстан, 2026.","Meiir (Мейір) means mercy. Kazakhstan, 2026."],
+foot2:["Жоба прототип сатысында. Фотолар ЖИ арқылы жасалған.","The project is at prototype stage. Photos are AI-generated."]
+};
+const els=[...document.querySelectorAll("[data-i]")];
+const RU=new Map(els.map(e=>[e,e.innerHTML]));
+const shots=[...document.querySelectorAll("img.shot")];
+const btns=[...document.querySelectorAll(".lang button")];
+function apply(l){
+ const k=l==="kk"?0:l==="en"?1:-1;
+ els.forEach(e=>{const v=D[e.dataset.i];e.innerHTML=k<0||!v?RU.get(e):v[k]});
+ shots.forEach(i=>{i.src="shots/"+i.dataset.s+"-"+l+".jpg"});
+ btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ document.documentElement.lang=l;
+ try{localStorage.setItem("meiir-site-lang",l)}catch(e){}
+}
+btns.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem("meiir-site-lang")}catch(e){}
+if(saved&&saved!=="ru")apply(saved);
+const rail=document.getElementById("rail");
+const step=d=>{const f=rail.querySelector("figure");rail.scrollBy({left:d*(f.offsetWidth+22),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+rail.tabIndex=0;rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+}
+</script>
+</body>
+</html>
